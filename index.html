@@ -731,7 +731,8 @@
         <button class="btn secondary" onclick="collapseAllSteps()">Thu gọn bước</button>
         <button class="btn gold" onclick="newRecord()">🆕 Hồ sơ mới</button>
         <button class="btn" onclick="saveRecord()">💾 Lưu hồ sơ</button>
-        <button class="btn" onclick="printReport()">🖨️ In / Lưu PDF</button>
+        <button class="btn" onclick="exportWordReport()">📄 Xuất Word</button>
+        <button class="btn secondary" onclick="printReport()">🖨️ In / PDF</button>
         <button class="btn secondary" onclick="exportCurrentRecordToExcel()">📊 Xuất Excel</button>
       </div>
 
@@ -3778,6 +3779,206 @@ function sgInsert(){
   });
   if(n){ markFormDirty(); setStatus('✔ Đã chèn ' + n + ' mục vào Bước 6 — hãy rà soát và chỉnh theo thực tế'); }
   else setStatus('Không có mục mới để chèn (chưa chọn mục nào hoặc đã có sẵn)', true);
+}
+
+/* ============================================================
+   XUẤT WORD (.docx) — Phiếu BMSH 39-05-26, bố cục theo BMQL 05-16-24
+   File Word chỉnh sửa được: đầu/chân trang thật, dòng chấm để điền tay.
+============================================================ */
+const WORD_FORM = {
+  code:'BMSH 39-05-26', version:'1/0', effective:'01/10/2026',
+  process:'Biểu mẫu QT Nội kiểm tra chất lượng xét nghiệm',
+  hospital:'BỆNH VIỆN BỆNH NHIỆT ĐỚI', dept:'KHOA XÉT NGHIỆM',
+  controlled:'TÀI LIỆU ĐƯỢC KIỂM SOÁT, lưu hành tại Khoa Xét Nghiệm - BV Bệnh Nhiệt Đới'
+};
+function buildWordReport(data){
+  const D = docx;
+  const FONT = 'Times New Roman', W = 9921, MID = 4960;
+  const S = v => (v === undefined || v === null) ? '' : String(v).trim();
+  const r = (t, o={}) => new D.TextRun({text:(t === undefined || t === null) ? '' : String(t), font:FONT, size:o.size||24, bold:!!o.bold, italics:!!o.it, color:o.color});
+  const tab = () => new D.TextRun({children:[new D.Tab()], font:FONT, size:24});
+  const box = on => new D.TextRun({text:on ? '☒' : '☐', font:'MS Gothic', size:24});
+  const P = (children, o={}) => new D.Paragraph({children, alignment:o.align, indent:o.indent, tabStops:o.tabs, border:o.border,
+    keepNext:!!o.keepNext, keepLines:true, spacing:{before:o.before ?? 30, after:o.after ?? 30}});
+  const DOT = (position, type) => ({type:type || D.TabStopType.RIGHT, position, leader:'dot'});
+
+  const line1 = (k, v, o={}) => P([r(k + ' ', {bold:o.bold !== false}), r(v), tab()], {tabs:[DOT(o.w || W)], indent:o.indent});
+  const line2 = (k1, v1, k2, v2, o={}) => P([r(k1 + ' ', {bold:o.bold !== false}), r(v1), tab(), r('  ' + k2 + ' ', {bold:o.bold !== false}), r(v2), tab()],
+    {tabs:[DOT(o.mid || MID, D.TabStopType.LEFT), DOT(o.w || W)], indent:o.indent});
+  const chk = (on, text) => P([box(on), r('  ' + text)], {indent:{left:620, hanging:320}});
+  const opts = (lead, map, val) => {
+    const kids = [r(lead + '  ', {bold:true})];
+    Object.keys(map).forEach((k, i) => { if(i) kids.push(r('        ')); kids.push(box(val === k), r(' ' + map[k])); });
+    return P(kids, {indent:{left:300}, before:60});
+  };
+  const longF = (k, v, blank) => {
+    const out = [P([r(k, {bold:true})], {indent:{left:300}, keepNext:true, before:60})];
+    const lines = S(v) ? S(v).split(/\r?\n/) : [];
+    if(lines.length) lines.forEach(t => out.push(P([r(t)], {indent:{left:300}})));
+    else for(let i = 0; i < (blank || 2); i++) out.push(P([tab()], {indent:{left:300}, tabs:[DOT(W)], before:60}));
+    return out;
+  };
+  const stepT = t => P([r(t, {bold:true})], {keepNext:true, before:200, after:60});
+  const cellB = {style:D.BorderStyle.SINGLE, size:4, color:'000000'};
+  const table = (head, rows, widths, center) => {
+    const mk = (t, w, bold, c) => new D.TableCell({width:{size:w, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
+      margins:{top:40, bottom:40, left:80, right:80}, borders:{top:cellB, left:cellB, bottom:cellB, right:cellB},
+      children:[new D.Paragraph({alignment:c ? D.AlignmentType.CENTER : D.AlignmentType.LEFT,
+        children:[t && t.isBox !== undefined ? box(t.isBox) : r(t, {bold, size:21})]})]});
+    const total = widths.reduce((a,b) => a+b, 0);
+    return new D.Table({width:{size:total, type:D.WidthType.DXA}, columnWidths:widths, alignment:D.AlignmentType.CENTER,
+      rows:[new D.TableRow({tableHeader:true, children:head.map((h,i) => mk(h, widths[i], true, center === true || (center||[]).includes(i)))}),
+            ...rows.map(row => new D.TableRow({cantSplit:true, children:row.map((c,i) => mk(c, widths[i], false, center === true || (center||[]).includes(i)))}))]});
+  };
+
+  const body = [];
+  body.push(P([r(WORD_FORM.hospital)], {align:D.AlignmentType.LEFT, indent:{left:300}, after:0}));
+  body.push(P([r(WORD_FORM.dept, {bold:true})], {indent:{left:600}, after:200}));
+  body.push(P([r('PHIẾU KHẮC PHỤC SỰ CỐ', {bold:true, size:28})], {align:D.AlignmentType.CENTER, after:0}));
+  body.push(P([r('NỘI KIỂM TRA CHẤT LƯỢNG (IQC) KHÔNG ĐẠT', {bold:true, size:28})], {align:D.AlignmentType.CENTER, after:40}));
+  body.push(P([r('Tham chiếu BMSH-QLCL-IQC-02 và Hướng dẫn quản lý TEa – Bias – Sigma metric (BMSH-QLCL-TEa-01)', {it:true, size:20})], {align:D.AlignmentType.CENTER, after:200}));
+
+  // Khung thông tin chung: bảng 1 ô có viền (như khung "Họ và tên…" của mẫu BMQL 05-16-24)
+  const bx = {w:9600, mid:4800};
+  const boxB = {style:D.BorderStyle.SINGLE, size:6, color:'000000'};
+  body.push(new D.Table({width:{size:W, type:D.WidthType.DXA}, columnWidths:[W], rows:[new D.TableRow({cantSplit:true, children:[
+    new D.TableCell({width:{size:W, type:D.WidthType.DXA}, margins:{top:100, bottom:100, left:150, right:150},
+      borders:{top:boxB, left:boxB, bottom:boxB, right:boxB}, children:[
+        line2('Mã sự cố:', data.maSuCo, 'Ngày xảy ra:', fmtDateVN(data.ngay), bx),
+        line2('Giờ phát hiện:', data.gio, 'Ca làm việc:', data.caLamViec, bx),
+        line2('Xét nghiệm:', data.xetNghiem, 'Thiết bị / Hệ thống:', data.thietBi, bx),
+        line2('Mức IQC vi phạm:', data.mucQC, 'Quy tắc vi phạm:', data.quyTac, bx),
+        line2('Người phát hiện:', data.nguoiPhatHien, 'Phụ trách QC xử lý:', data.phuTrachQC, bx)]})]})]}));
+
+  // Bước 1
+  body.push(stepT('1. Tạm dừng ban hành kết quả và cô lập sự cố'));
+  body.push(chk(data.chk1_1, 'Đã tạm dừng ban hành mọi kết quả bệnh nhân liên quan đến xét nghiệm/thiết bị đang có QC không đạt'));
+  body.push(chk(data.chk1_2, 'Đã xác định chính xác phạm vi bị ảnh hưởng (xét nghiệm / thiết bị / ca làm việc)'));
+  body.push(chk(data.chk1_3, 'Đã thông báo ngay cho phụ trách ca và/hoặc phụ trách chất lượng'));
+  body.push(line2('Thời điểm dừng trả KQ:', data.thoiDiemDung, 'Phạm vi ảnh hưởng:', data.phamViAH, {bold:false, indent:{left:300}}));
+  body.push(line1('Người được thông báo:', data.nguoiDuocTB, {bold:false, indent:{left:300}}));
+
+  // Bước 2
+  body.push(stepT('2. Kiểm tra nhanh các yếu tố thường gặp'));
+  const f2 = [['vatlieu','Vật liệu QC'],['thuocthu','Thuốc thử'],['hieuchuan','Hiệu chuẩn'],['baotri','Bảo trì thiết bị'],['moitruong','Điều kiện môi trường'],['thaotac','Thao tác']];
+  body.push(table(['Nhóm yếu tố','Đã KT','Kết quả kiểm tra / ghi chú'], f2.map(([k,l]) => [l, {isBox:!!data['chk2_'+k]}, S(data['note2_'+k])]), [2600, 1000, 6321], [1]));
+
+  // Bước 3
+  body.push(stepT('3. Chạy lại QC'));
+  body.push(line2('Mức QC chạy lại:', data.mucQCChayLai, 'Giá trị đo được:', data.giaTriDo, {bold:false, indent:{left:300}}));
+  body.push(line1('Thời điểm chạy lại:', data.thoiDiemChayLai, {bold:false, indent:{left:300}}));
+  body.push(opts('Kết luận:', {dat:'QC đạt', khongdat:'QC vẫn không đạt → chuyển Bước 4'}, data.b3));
+
+  // Bước 4
+  body.push(stepT('4. Xác minh nguyên nhân và đo lại Bias'));
+  body.push(chk(data.chk4_1, 'Hiệu chuẩn lại thiết bị'));
+  body.push(chk(data.chk4_2, 'Thay thuốc thử / điện cực / cartridge'));
+  body.push(chk(data.chk4_3, 'Chạy mẫu kiểm tra độc lập (mẫu lưu / mẫu đối chứng đã biết giá trị)'));
+  body.push(chk(data.chk4_4, 'Đối chiếu kết quả trên thiết bị khác / phương pháp khác'));
+  body.push(...longF('Mô tả chi tiết hành động đã thực hiện:', data.moTa4, 2));
+  body.push(line1('Xu hướng QC trước sự cố (Levey-Jennings):', PR_MAP_TREND[data.xuHuongQCTruoc] || '', {bold:false, indent:{left:300}}));
+  body.push(P([r('')], {after:0}));
+  body.push(table(['IQC lúc sự cố','IQC sau KP (lần 1)','QC ca sau – điểm 2','QC ca sau – điểm 3','IQC target','Bias trước (%)','Bias sau (%)','Ngưỡng Bias (%)'],
+    [['iqcTruocKP','iqcSauKP','iqcSauKP2','iqcSauKP3','iqcTargetKP','biasTruoc','biasSau','nguongBias'].map(k => S(data[k]))], [1240,1240,1240,1240,1240,1240,1240,1241], true));
+  body.push(opts('Kết luận Bias:', {ok:'Đã về trong ngưỡng cho phép', notok:'Vẫn vượt ngưỡng cho phép'}, data.b4bias));
+  body.push(opts('Bản chất sai số:', {hethong:'Hệ thống', ngaunhien:'Ngẫu nhiên'}, data.b4nature));
+  if(isSystematicRule(data.quyTac) || data.chk4dk1 || data.chk4dk2 || data.chk4dk3 || (data.b4mean && data.b4mean !== 'na')){
+    body.push(P([r('4.3. Xây lại giới hạn kiểm soát (trường hợp 8x trở lên)', {bold:true})], {indent:{left:300}, before:100, keepNext:true}));
+    body.push(chk(data.chk4dk1, 'Điều kiện 1: Nguyên nhân dịch chuyển là thay đổi hợp lệ, có ghi nhận'));
+    body.push(chk(data.chk4dk2, 'Điều kiện 2: Bias đo lại vẫn trong ngưỡng cho phép (≤ 1/4 TEa)'));
+    body.push(chk(data.chk4dk3, 'Điều kiện 3: Đủ số liệu thống kê để tính mean/SD mới (tối thiểu ≈ 20 điểm QC)'));
+    body.push(opts('Quyết định:', {reset:'Xây lại mean/SD', noreset:'Không set mean mới', na:'Không áp dụng'}, data.b4mean));
+    body.push(line2('Mean mới:', data.meanMoi, 'SD mới:', data.sdMoi, {bold:false, indent:{left:300}}));
+  }
+
+  // Bước 5
+  body.push(stepT('5. Quyết định xử lý kết quả bệnh nhân'));
+  body.push(line1('Lần QC đạt gần nhất trước sự cố:', fmtDateVN(data.lanQCDatGanNhat), {bold:false, indent:{left:300}}));
+  body.push(line1('Thời điểm QC đạt trở lại / khắc phục xong:', fmtDateVN(data.thoiDiemKhacPhucXong), {bold:false, indent:{left:300}}));
+  body.push(line1('Số kết quả bệnh nhân trong khoảng ảnh hưởng:', data.soKQAnhHuong, {bold:false, indent:{left:300}}));
+  body.push(P([r('')], {after:0}));
+  body.push(table(['TEa (%)','SD/CV nội bộ (%)','ΔSEcrit','ΔREcrit','SEobs','REobs'], [['tea5','sd5','dSEcrit','dREcrit','seObs','reObs'].map(k => S(data[k]))], [1653,1654,1653,1654,1653,1654], true));
+  body.push(opts('Kết luận mức nguy cơ:', {thap:'THẤP — rà soát thông thường', cao:'CAO — rà soát toàn bộ + thông báo lâm sàng'}, data.b5));
+  body.push(...longF('Danh sách/khoảng kết quả bệnh nhân được rà soát:', data.danhSachRaSoat, 2));
+  body.push(...longF('Đã thông báo lâm sàng / ban hành lại kết quả chỉnh sửa:', data.thongBaoLamSang, 1));
+
+  // Bước 6
+  body.push(stepT('6. Ghi nhận sự cố và hành động khắc phục / phòng ngừa'));
+  body.push(...longF('Nguyên nhân gốc (root cause):', data.nguyenNhanGoc, 2));
+  body.push(...longF('Hành động khắc phục đã thực hiện:', data.hanhDongKP, 3));
+  body.push(...longF('Hành động phòng ngừa đề xuất:', data.hanhDongPN, 2));
+  body.push(chk(data.chk6_1, 'Đã cập nhật quy trình nội bộ (nếu cần)'));
+  body.push(chk(data.chk6_2, 'Đã đánh giá lại Bias trước khi trả kết quả thường quy (nếu liên quan lô mới / IQC lệch kéo dài)'));
+  body.push(chk(data.chk6_3, 'Đã đề xuất rà soát lại bảng TEa/ngân sách sai số cho xét nghiệm này'));
+  body.push(opts('Đánh giá hiệu quả hành động khắc phục:', {dat:'Đạt', khongdat:'Không đạt'}, ''));
+
+  // Ký duyệt
+  body.push(P([r('Ngày …… tháng …… năm 20……', {it:true})], {align:D.AlignmentType.RIGHT, before:300, keepNext:true}));
+  const nob = {style:D.BorderStyle.NONE, size:0, color:'FFFFFF'};
+  const sig = (role, name) => new D.TableCell({width:{size:3307, type:D.WidthType.DXA}, borders:{top:nob, left:nob, bottom:nob, right:nob}, children:[
+    P([r(role, {bold:true})], {align:D.AlignmentType.CENTER, after:0}),
+    P([r('(Ký, ghi rõ họ tên)', {it:true, size:20})], {align:D.AlignmentType.CENTER, after:900}),
+    P([r(name, {bold:true})], {align:D.AlignmentType.CENTER})]});
+  body.push(new D.Table({width:{size:9921, type:D.WidthType.DXA}, columnWidths:[3307,3307,3307], borders:D.TableBorders.NONE,
+    rows:[new D.TableRow({cantSplit:true, children:[
+      sig('Người thực hiện', data.kyThucHien || data.nguoiPhatHien),
+      sig('Phụ trách QC', data.kyPhuTrachQC || data.phuTrachQC),
+      sig('Lãnh đạo Khoa', data.kyPheDuyet || data.nguoiPheDuyet)]})]}));
+
+  const grey = '555555';
+  const header = new D.Header({children:[P([r(WORD_FORM.process, {size:18, color:grey}), tab(), r(WORD_FORM.code, {bold:true, size:20, color:grey})],
+    {tabs:[{type:D.TabStopType.RIGHT, position:W}], border:{bottom:{style:D.BorderStyle.SINGLE, size:4, color:'888888', space:2}}})]});
+  const footer = new D.Footer({children:[
+    P([r('Phiên bản: ' + WORD_FORM.version, {size:18, color:grey}), tab(), r('Ngày hiệu lực: ' + WORD_FORM.effective, {size:18, color:grey}), tab(),
+       new D.TextRun({children:['Trang ', D.PageNumber.CURRENT, '/', D.PageNumber.TOTAL_PAGES], font:FONT, size:18, color:grey})],
+      {tabs:[{type:D.TabStopType.CENTER, position:MID}, {type:D.TabStopType.RIGHT, position:W}], border:{top:{style:D.BorderStyle.SINGLE, size:4, color:'888888', space:2}}, after:0}),
+    P([r(WORD_FORM.controlled, {it:true, size:18, color:grey})], {before:0})]});
+
+  return new D.Document({
+    creator:'IQC Dashboard', title:'Phiếu khắc phục sự cố IQC — ' + WORD_FORM.code,
+    styles:{default:{document:{run:{font:FONT, size:24}}}},
+    sections:[{properties:{page:{size:{width:11906, height:16838}, margin:{top:1134, right:851, bottom:1134, left:1134, header:567, footer:567}}},
+      headers:{default:header}, footers:{default:footer}, children:body}]
+  });
+}
+/* Tải thư viện docx (v9) khi cần: fetch rồi nạp dạng text/javascript — không phụ thuộc kiểu MIME của CDN */
+const DOCX_LIB_URLS = ['https://cdn.jsdelivr.net/npm/docx@9.16.2/dist/index.umd.cjs', 'https://unpkg.com/docx@9.16.2/dist/index.umd.cjs'];
+let docxLibPromise = null;
+function loadDocxLib(){
+  if(window.docx && window.docx.Packer) return Promise.resolve();
+  if(docxLibPromise) return docxLibPromise;
+  docxLibPromise = (async () => {
+    for(const u of DOCX_LIB_URLS){
+      try{
+        const res = await fetch(u); if(!res.ok) continue;
+        const url = URL.createObjectURL(new Blob([await res.text()], {type:'text/javascript'}));
+        await new Promise((ok, fail) => { const sc = document.createElement('script'); sc.src = url; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc); });
+        URL.revokeObjectURL(url);
+        if(window.docx && window.docx.Packer) return;
+      }catch(e){ console.warn('[WORD] load failed from', u, e); }
+    }
+    docxLibPromise = null;
+    throw new Error('Không tải được thư viện Word — kiểm tra kết nối mạng');
+  })();
+  return docxLibPromise;
+}
+async function exportWordReport(){
+  try{
+    setStatus('Đang tạo file Word...');
+    await loadDocxLib();
+    const data = getFormData();
+    if(!data.maSuCo && currentId) data.maSuCo = currentId;
+    const blob = await docx.Packer.toBlob(buildWordReport(data));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'BMSH-39-05-26_' + (data.maSuCo || 'ho-so-moi') + '.docx';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setStatus('✔ Đã xuất Word ' + (data.maSuCo || ''));
+  }catch(e){
+    console.error('[WORD] export failed', e);
+    setStatus('Lỗi khi xuất Word: ' + (e && e.message || e), true);
+  }
 }
 
 function printReport(){
