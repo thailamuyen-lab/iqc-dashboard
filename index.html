@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IQC Dashboard — BM-QLCL-IQC-02-01</title>
+<title>IQC Dashboard — BMSH 39-05-26</title>
 <style>
   :root{
     --navy-deep:#0F2540;
@@ -384,63 +384,86 @@
     .form-toolbar{display:none;}
   }
 
-  /* ===================== PRINT REPORT (official document) ===================== */
+  /* ===================== PRINT REPORT — theo bố cục biểu mẫu BMQL 05-16-24 ===================== */
   #printReportView{display:none;}
+  @page{
+    size:A4; margin:20mm 15mm 22mm 20mm;
+    @top-left{ content:"Biểu mẫu QT Nội kiểm tra chất lượng xét nghiệm"; font-family:"Times New Roman",Times,serif; font-size:9pt; color:#555; border-bottom:.6pt solid #888; vertical-align:bottom; padding-bottom:2pt; }
+    @top-right{ content:"BMSH 39-05-26"; font-family:"Times New Roman",Times,serif; font-size:10pt; font-weight:700; color:#555; border-bottom:.6pt solid #888; vertical-align:bottom; padding-bottom:2pt; }
+    @bottom-left{ content:"Phiên bản: 1/0          Ngày hiệu lực: 01/10/2026\A TÀI LIỆU ĐƯỢC KIỂM SOÁT, lưu hành tại Khoa Xét Nghiệm - BV Bệnh Nhiệt Đới"; white-space:pre; font-family:"Times New Roman",Times,serif; font-size:8.5pt; color:#555; font-style:italic; border-top:.6pt solid #888; vertical-align:top; padding-top:2pt; }
+    @bottom-right{ content:"Trang " counter(page) "/" counter(pages); font-family:"Times New Roman",Times,serif; font-size:9pt; color:#555; border-top:.6pt solid #888; vertical-align:top; padding-top:2pt; }
+  }
   @media print{
     body.printing-report > *:not(#printReportView){display:none !important;}
     body.printing-report{background:#fff;}
     #printReportView{display:block !important;}
-    @page{ size:A4; margin:14mm 12mm; }
   }
-  .pr-page{font-family:"Times New Roman",Times,serif; color:#111; font-size:12.3px; line-height:1.42; max-width:800px; margin:0 auto;}
-  .pr-head{display:grid; grid-template-columns:1fr 200px; gap:10px; border-bottom:2px solid #111; padding-bottom:8px; margin-bottom:10px; align-items:start;}
-  .pr-head .org{font-size:12px;}
-  .pr-head .org .name-top{font-weight:700; text-transform:uppercase; font-size:12.5px;}
-  .pr-head .org .name-unit{font-weight:700; text-transform:uppercase; margin-top:2px;}
-  .pr-head .org .dept{font-style:italic; margin-top:1px;}
-  .pr-doccode{border:1px solid #111; font-size:10.8px;}
-  .pr-doccode table{width:100%; border-collapse:collapse;}
-  .pr-doccode td{border:1px solid #111; padding:2.5px 5px;}
-  .pr-doccode .lbl{color:#333; width:62%;}
-  .pr-doccode .val{text-align:center; font-weight:700;}
-  .pr-title{text-align:center; margin:6px 0 2px;}
-  .pr-title h1{font-size:16.5px; margin:0; text-transform:uppercase; letter-spacing:.3px;}
-  .pr-title .ref{font-size:11px; font-style:italic; color:#333; margin-top:2px;}
-  .pr-hr{border:none; border-top:1px solid #111; margin:8px 0;}
+  .pr-page{font-family:"Times New Roman",Times,serif; color:#000; font-size:12pt; line-height:1.45; max-width:760px; margin:0 auto;}
+  .pr-org{display:inline-block; text-align:center; font-size:12pt; line-height:1.3; margin:0 0 14px 18px;}
+  .pr-org .unit{font-weight:700;}
+  .pr-title{text-align:center; margin:4px 0 14px;}
+  .pr-title h1{font-size:14.5pt; margin:0; text-transform:uppercase; font-weight:700; line-height:1.35;}
+  .pr-title .ref{font-size:10pt; font-style:italic; margin-top:3px;}
 
-  .pr-meta{width:100%; border-collapse:collapse; margin-bottom:10px;}
-  .pr-meta td{padding:3px 4px; vertical-align:bottom; font-size:12px;}
-  .pr-meta .k{color:#333; white-space:nowrap; padding-right:4px;}
-  .pr-meta .v{border-bottom:1px dotted #555; font-weight:700; min-width:60px; padding:0 4px;}
+  .pr-box{border:1px solid #000; padding:8px 12px 6px; margin-bottom:14px;}
+  .pr-line{display:flex; gap:14px; margin:5px 0; align-items:flex-end;}
+  .pr-f{display:flex; align-items:flex-end; flex:1 1 0; min-width:0;}
+  .pr-f.w2{flex-grow:2;}
+  .pr-f .k{font-weight:700; white-space:nowrap; padding-right:4px;}
+  .pr-f .v{flex:1; border-bottom:1px dotted #000; min-height:1.25em; padding:0 3px; overflow-wrap:anywhere;}
+  .pr-field{display:flex; align-items:flex-end; margin:4px 0;}
+  .pr-field .k{white-space:nowrap; padding-right:4px;}
+  .pr-field .v{flex:1; border-bottom:1px dotted #000; min-height:1.25em; padding:0 3px; overflow-wrap:anywhere;}
 
-  .pr-step{margin-top:12px; break-inside:avoid;}
-  .pr-step-title{background:#e9edf3; border:1px solid #111; padding:4px 8px; font-weight:700; font-size:12.5px; display:flex; gap:8px; align-items:center;}
-  .pr-step-title .n{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:#111; color:#fff; font-size:11px; flex:none;}
-  .pr-step-body{border:1px solid #111; border-top:none; padding:7px 10px;}
+  .pr-step{margin-top:12px;}
+  .pr-step-title{font-weight:700; font-size:12pt; margin-bottom:3px; break-after:avoid;}
+  .pr-step-body{padding-left:14px;}
+  .pr-chk{margin:2px 0; display:flex; gap:6px; align-items:flex-start;}
+  .pr-chk .box{flex:none; width:14px; font-size:12pt; line-height:1.35;}
+  .pr-opts{margin:5px 0; display:flex; flex-wrap:wrap; gap:4px 26px; align-items:baseline;}
+  .pr-opts .lead{font-weight:700;}
+  .pr-opts .o{white-space:nowrap;}
 
-  .pr-field{margin:3px 0; display:flex; gap:6px; flex-wrap:wrap;}
-  .pr-field .k{color:#333; flex:none;}
-  .pr-field .v{border-bottom:1px dotted #555; font-weight:700; flex:1; min-width:40px; padding:0 2px;}
-  .pr-row3{display:grid; grid-template-columns:repeat(3,1fr); gap:4px 14px;}
-  .pr-row2{display:grid; grid-template-columns:repeat(2,1fr); gap:4px 14px;}
+  .pr-long{margin:5px 0;}
+  .pr-long .k{font-weight:700;}
+  .pr-long .txt{white-space:pre-wrap; border-bottom:1px dotted #000; padding:0 3px; min-height:1.3em; overflow-wrap:anywhere;}
+  .pr-long .ln{border-bottom:1px dotted #000; height:1.45em;}
 
-  .pr-chk{margin:2.5px 0; display:flex; gap:6px; align-items:flex-start;}
-  .pr-chk .box{flex:none; font-size:13px; line-height:1.3;}
-  .pr-chk .lbl{font-size:11.6px;}
-
-  .pr-mini{width:100%; border-collapse:collapse; margin:5px 0; font-size:11.3px;}
-  .pr-mini th,.pr-mini td{border:1px solid #999; padding:3px 5px; text-align:left;}
-  .pr-mini th{background:#f2f4f7; font-weight:700;}
-
-  .pr-conclusion{margin-top:5px; padding:5px 8px; border:1px solid #111; font-weight:700; font-size:12px; background:#f7f7f4;}
+  .pr-mini{width:100%; border-collapse:collapse; margin:5px 0; font-size:10.5pt; break-inside:avoid;}
+  .pr-mini th,.pr-mini td{border:1px solid #000; padding:3px 5px; text-align:left; vertical-align:top;}
+  .pr-mini th{font-weight:700;}
+  .pr-mini td.c,.pr-mini th.c{text-align:center;}
 
   .pr-sign{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:22px; text-align:center; break-inside:avoid;}
-  .pr-sign .box{border:1px solid #111; padding:8px 6px 10px;}
-  .pr-sign .role{font-weight:700; font-size:12px;}
-  .pr-sign .sub{font-size:10.3px; font-style:italic; color:#333; margin-bottom:44px;}
-  .pr-sign .name{border-top:1px dotted #555; font-weight:700; font-size:12px; padding-top:4px; min-height:14px;}
+  .pr-sign .date{grid-column:1 / -1; text-align:right; font-style:italic; margin-bottom:4px;}
+  .pr-sign .role{font-weight:700;}
+  .pr-sign .sub{font-size:10pt; font-style:italic; margin-bottom:58px;}
+  .pr-sign .name{font-weight:700; min-height:1.3em;}
+  .pr-foot{margin-top:16px; font-size:8.5pt; color:#666; text-align:right;}
 
-  .pr-foot{margin-top:14px; font-size:9.8px; color:#555; text-align:center; border-top:1px solid #ccc; padding-top:5px;}
+  /* ===================== GỢI Ý NGUYÊN NHÂN & HÀNH ĐỘNG ===================== */
+  .sg-panel{border:1px solid #b9cbe8; background:#F6F9FE; border-radius:10px; padding:12px 14px 14px; margin:4px 0 16px;}
+  .sg-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .sg-head h5{margin:0; font-size:13.5px; color:var(--navy); flex:1;}
+  .sg-ctx{font-size:12px; color:#3b4a63; margin:6px 0 8px; line-height:1.55;}
+  .sg-ctx .tagx{display:inline-block; background:#fff; border:1px solid var(--border); border-radius:12px; padding:0 8px; margin:2px 4px 2px 0; font-size:11.5px;}
+  .sg-ctx .tagx.hot{background:var(--redbg); border-color:#f1b6bb; color:var(--red);}
+  .sg-ctx .tagx.sys{background:#E8EEFA; border-color:#b9cbe8; color:var(--navy);}
+  .sg-ctx .tagx.rnd{background:#FFF4DE; border-color:#ecd39a; color:var(--goldtxt);}
+  .sg-cols{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:12px;}
+  .sg-col h6{margin:0 0 6px; font-size:12px; color:var(--navy); text-transform:uppercase; letter-spacing:.3px;}
+  .sg-item{display:flex; gap:7px; align-items:flex-start; font-size:12.5px; line-height:1.45; padding:5px 6px; border-radius:6px; background:#fff; border:1px solid #e6ebf3; margin-bottom:5px;}
+  .sg-item input{margin-top:3px; accent-color:var(--blue); flex:none;}
+  .sg-item .why{display:block; font-size:11.3px; color:var(--muted); margin-top:2px;}
+  .sg-item .ref{display:inline-block; font-size:10.5px; color:var(--blue); background:var(--light); border-radius:8px; padding:0 6px; margin:2px 3px 0 0;}
+  .sg-rank{flex:none; font-size:10.5px; font-weight:800; color:#fff; background:var(--navy); border-radius:9px; padding:0 6px; margin-top:2px;}
+  .sg-rank.hi{background:var(--red);}
+  .sg-warn{font-size:12px; color:var(--red); background:var(--redbg); border-radius:6px; padding:7px 10px; margin:8px 0 0;}
+  .sg-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;}
+  .sg-refs{margin-top:10px; font-size:11.5px; color:var(--muted);}
+  .sg-refs summary{cursor:pointer; color:var(--navy); font-weight:600;}
+  .sg-refs ol{margin:6px 0 0; padding-left:20px;}
+  @media (max-width:980px){ .sg-cols{grid-template-columns:1fr;} }
   /* ===================== FIREBASE AUTH ===================== */
   .auth-gate{position:fixed;inset:0;background:rgba(15,37,64,.96);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;}
   .auth-gate.hidden{display:none;}
@@ -472,7 +495,7 @@
 
 <div class="sidebar" id="sidebar">
   <div class="brand">
-    <div class="eyebrow">BM-QLCL-IQC-02-01</div>
+    <div class="eyebrow">BMSH 39-05-26</div>
     <h1>IQC Dashboard</h1>
     <div class="sub">Khắc phục sự cố nội kiểm tra (IQC)</div>
   </div>
@@ -513,8 +536,8 @@
   </nav>
 
   <div class="sidebar-foot">
-    <div>Tài liệu tham chiếu: BMSH-QLCL-IQC-02</div>
-    <div>Lần ban hành: 01</div>
+    <div>Mã biểu mẫu: BMSH 39-05-26 · Phiên bản 1/0</div>
+    <div>Ngày hiệu lực: 01/10/2026 · Tham chiếu BMSH-QLCL-IQC-02</div>
     <div id="storageModeNote">Dữ liệu dùng chung — mọi thay đổi áp dụng cho toàn khoa.</div>
     <div class="backup-actions">
       <button class="backup-btn" onclick="exportAllData()" title="Tải xuống file sao lưu toàn bộ cấu hình + hồ sơ">⬇️ Xuất dữ liệu</button>
@@ -819,6 +842,28 @@
         <div class="step-body">
           <div class="resp">Trách nhiệm thực hiện: <b>Phụ trách QC, phối hợp kỹ thuật viên và/hoặc kỹ sư ứng dụng nếu cần.</b></div>
 
+          <div class="sg-panel" id="sgPanel">
+            <div class="sg-head">
+              <h5>💡 Gợi ý nguyên nhân &amp; hành động khắc phục cho sự cố này</h5>
+              <button type="button" class="btn secondary" style="padding:6px 10px; font-size:12px;" onclick="renderSuggest(true)">🔄 Làm mới gợi ý</button>
+            </div>
+            <div class="sg-ctx" id="sgCtx"></div>
+            <div class="sg-cols">
+              <div class="sg-col"><h6>Nguyên nhân khả dĩ (xếp theo mức ưu tiên)</h6><div id="sgCauses"></div></div>
+              <div class="sg-col"><h6>Hành động khắc phục</h6><div id="sgCA"></div></div>
+              <div class="sg-col"><h6>Hành động phòng ngừa</h6><div id="sgPA"></div></div>
+            </div>
+            <div id="sgWarn"></div>
+            <div class="sg-actions">
+              <button type="button" class="btn" onclick="sgInsert()">⬇️ Chèn mục đã chọn vào Bước 6</button>
+              <span class="empty-hint">Chỉ thêm vào cuối ô đã có, không ghi đè. Gợi ý không thay thế đánh giá chuyên môn của phụ trách QC.</span>
+            </div>
+            <details class="sg-refs">
+              <summary>Tài liệu tham chiếu của bộ gợi ý</summary>
+              <ol id="sgRefList"></ol>
+            </details>
+          </div>
+
           <div class="subtitle">4.1. Hành động xác minh / khắc phục đã thực hiện</div>
           <ul class="checklist">
             <li><input type="checkbox" data-key="chk4_1"><span>Hiệu chuẩn lại thiết bị</span></li>
@@ -1040,130 +1085,119 @@
   </div>
 
   <footer class="pagefoot">
-    Bộ hồ sơ khắc phục IQC — BM-QLCL-IQC-02-01 · tham chiếu BMSH-QLCL-IQC-02 và Hướng dẫn quản lý TEa – Bias – Sigma metric (BMSH-QLCL-TEa-01). Dữ liệu cấu hình và hồ sơ đã lưu dùng chung cho mọi người dùng mở dashboard này.
+    Phiếu khắc phục sự cố IQC — BMSH 39-05-26 (hiệu lực 01/10/2026) · Khoa Xét Nghiệm – BV Bệnh Nhiệt Đới · tham chiếu BMSH-QLCL-IQC-02 và Hướng dẫn quản lý TEa – Bias – Sigma metric (BMSH-QLCL-TEa-01). Dữ liệu cấu hình và hồ sơ đã lưu dùng chung cho mọi người dùng mở dashboard này.
   </footer>
 </div>
 
-<!-- ===================== PRINT REPORT — FORM SẴN SÀNG TRÌNH KÝ ===================== -->
+<!-- ===================== PRINT REPORT — BMSH 39-05-26 (bố cục theo BMQL 05-16-24) ===================== -->
 <div id="printReportView">
   <div class="pr-page">
-    <div class="pr-head">
-      <div class="org">
-        <div class="name-top">[Tên Bệnh viện / Đơn vị]</div>
-        <div class="name-unit">Khoa Xét nghiệm — Phòng xét nghiệm</div>
-        <div class="dept">Bộ phận Quản lý chất lượng (QLCL)</div>
-      </div>
-      <div class="pr-doccode">
-        <table>
-          <tr><td class="lbl">Mã số</td><td class="val">BM-QLCL-IQC-02-01</td></tr>
-          <tr><td class="lbl">Lần ban hành / Sửa đổi</td><td class="val">01/00</td></tr>
-          <tr><td class="lbl">Ngày hiệu lực</td><td class="val" id="prIssueDate">—</td></tr>
-          <tr><td class="lbl">Số trang</td><td class="val">01/01</td></tr>
-        </table>
-      </div>
+    <div class="pr-org">
+      <div>BỆNH VIỆN BỆNH NHIỆT ĐỚI</div>
+      <div class="unit">KHOA XÉT NGHIỆM</div>
     </div>
 
     <div class="pr-title">
-      <h1>Báo cáo xử lý sự cố nội kiểm tra (IQC) không đạt</h1>
-      <div class="ref">Tham chiếu BMSH-QLCL-IQC-02 và Hướng dẫn quản lý TEa – Bias – Sigma metric (BMSH-QLCL-TEa-01)</div>
+      <h1>Phiếu khắc phục sự cố<br>nội kiểm tra chất lượng (IQC) không đạt</h1>
+      <div class="ref">Mã biểu mẫu: BMSH 39-05-26 · Tham chiếu BMSH-QLCL-IQC-02 và Hướng dẫn quản lý TEa – Bias – Sigma metric (BMSH-QLCL-TEa-01)</div>
     </div>
-    <hr class="pr-hr">
 
-    <table class="pr-meta">
-      <tr>
-        <td class="k">Mã sự cố:</td><td class="v" id="pr_maSuCo">&nbsp;</td>
-        <td class="k">Ngày xảy ra:</td><td class="v" id="pr_ngay">&nbsp;</td>
-        <td class="k">Giờ phát hiện:</td><td class="v" id="pr_gio">&nbsp;</td>
-        <td class="k">Ca làm việc:</td><td class="v" id="pr_caLamViec">&nbsp;</td>
-      </tr>
-      <tr>
-        <td class="k">Xét nghiệm:</td><td class="v" id="pr_xetNghiem">&nbsp;</td>
-        <td class="k">Thiết bị / Hệ thống:</td><td class="v" id="pr_thietBi">&nbsp;</td>
-        <td class="k">Mức IQC vi phạm:</td><td class="v" id="pr_mucQC">&nbsp;</td>
-        <td class="k">Quy tắc vi phạm:</td><td class="v" id="pr_quyTac">&nbsp;</td>
-      </tr>
-      <tr>
-        <td class="k">Người phát hiện:</td><td class="v" id="pr_nguoiPhatHien" colspan="3">&nbsp;</td>
-        <td class="k">Phụ trách QC xử lý:</td><td class="v" id="pr_phuTrachQC" colspan="3">&nbsp;</td>
-      </tr>
-    </table>
+    <div class="pr-box">
+      <div class="pr-line">
+        <div class="pr-f"><span class="k">Mã sự cố:</span><span class="v" id="pr_maSuCo"></span></div>
+        <div class="pr-f"><span class="k">Ngày xảy ra:</span><span class="v" id="pr_ngay"></span></div>
+      </div>
+      <div class="pr-line">
+        <div class="pr-f"><span class="k">Giờ phát hiện:</span><span class="v" id="pr_gio"></span></div>
+        <div class="pr-f"><span class="k">Ca làm việc:</span><span class="v" id="pr_caLamViec"></span></div>
+      </div>
+      <div class="pr-line">
+        <div class="pr-f"><span class="k">Xét nghiệm:</span><span class="v" id="pr_xetNghiem"></span></div>
+        <div class="pr-f"><span class="k">Thiết bị / Hệ thống:</span><span class="v" id="pr_thietBi"></span></div>
+      </div>
+      <div class="pr-line">
+        <div class="pr-f"><span class="k">Mức IQC vi phạm:</span><span class="v" id="pr_mucQC"></span></div>
+        <div class="pr-f"><span class="k">Quy tắc vi phạm:</span><span class="v" id="pr_quyTac"></span></div>
+      </div>
+      <div class="pr-line">
+        <div class="pr-f"><span class="k">Người phát hiện:</span><span class="v" id="pr_nguoiPhatHien"></span></div>
+        <div class="pr-f"><span class="k">Phụ trách QC xử lý:</span><span class="v" id="pr_phuTrachQC"></span></div>
+      </div>
+    </div>
 
     <!-- BƯỚC 1 -->
     <div class="pr-step">
-      <div class="pr-step-title"><span class="n">1</span> Tạm dừng ban hành kết quả và cô lập sự cố</div>
+      <div class="pr-step-title">1. Tạm dừng ban hành kết quả và cô lập sự cố</div>
       <div class="pr-step-body">
-        <div class="pr-chk"><span class="box" id="pr_chk1_1">☐</span><span class="lbl">Đã tạm dừng ban hành mọi kết quả bệnh nhân liên quan đến xét nghiệm/thiết bị đang có QC không đạt</span></div>
-        <div class="pr-chk"><span class="box" id="pr_chk1_2">☐</span><span class="lbl">Đã xác định chính xác phạm vi bị ảnh hưởng (xét nghiệm / thiết bị / ca làm việc)</span></div>
-        <div class="pr-chk"><span class="box" id="pr_chk1_3">☐</span><span class="lbl">Đã thông báo ngay cho phụ trách ca và/hoặc phụ trách chất lượng</span></div>
-        <div class="pr-row3" style="margin-top:5px;">
-          <div class="pr-field"><span class="k">Thời điểm dừng trả KQ:</span><span class="v" id="pr_thoiDiemDung">&nbsp;</span></div>
-          <div class="pr-field"><span class="k">Phạm vi ảnh hưởng:</span><span class="v" id="pr_phamViAH">&nbsp;</span></div>
-          <div class="pr-field"><span class="k">Người được thông báo:</span><span class="v" id="pr_nguoiDuocTB">&nbsp;</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk1_1">☐</span><span>Đã tạm dừng ban hành mọi kết quả bệnh nhân liên quan đến xét nghiệm/thiết bị đang có QC không đạt</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk1_2">☐</span><span>Đã xác định chính xác phạm vi bị ảnh hưởng (xét nghiệm / thiết bị / ca làm việc)</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk1_3">☐</span><span>Đã thông báo ngay cho phụ trách ca và/hoặc phụ trách chất lượng</span></div>
+        <div class="pr-line">
+          <div class="pr-f"><span class="k" style="font-weight:400">Thời điểm dừng trả KQ:</span><span class="v" id="pr_thoiDiemDung"></span></div>
+          <div class="pr-f w2"><span class="k" style="font-weight:400">Phạm vi ảnh hưởng:</span><span class="v" id="pr_phamViAH"></span></div>
         </div>
+        <div class="pr-field"><span class="k">Người được thông báo:</span><span class="v" id="pr_nguoiDuocTB"></span></div>
       </div>
     </div>
 
     <!-- BƯỚC 2 -->
     <div class="pr-step">
-      <div class="pr-step-title"><span class="n">2</span> Kiểm tra nhanh các yếu tố thường gặp</div>
+      <div class="pr-step-title">2. Kiểm tra nhanh các yếu tố thường gặp</div>
       <div class="pr-step-body">
         <table class="pr-mini">
-          <tr><th style="width:22%">Nhóm yếu tố</th><th style="width:8%">Đã KT</th><th>Ghi chú</th></tr>
-          <tr><td>Vật liệu QC</td><td style="text-align:center" id="pr_chk2_vatlieu">☐</td><td id="pr_note2_vatlieu">&nbsp;</td></tr>
-          <tr><td>Thuốc thử</td><td style="text-align:center" id="pr_chk2_thuocthu">☐</td><td id="pr_note2_thuocthu">&nbsp;</td></tr>
-          <tr><td>Hiệu chuẩn</td><td style="text-align:center" id="pr_chk2_hieuchuan">☐</td><td id="pr_note2_hieuchuan">&nbsp;</td></tr>
-          <tr><td>Bảo trì thiết bị</td><td style="text-align:center" id="pr_chk2_baotri">☐</td><td id="pr_note2_baotri">&nbsp;</td></tr>
-          <tr><td>Điều kiện môi trường</td><td style="text-align:center" id="pr_chk2_moitruong">☐</td><td id="pr_note2_moitruong">&nbsp;</td></tr>
-          <tr><td>Thao tác</td><td style="text-align:center" id="pr_chk2_thaotac">☐</td><td id="pr_note2_thaotac">&nbsp;</td></tr>
+          <tr><th style="width:26%">Nhóm yếu tố</th><th class="c" style="width:10%">Đã KT</th><th>Kết quả kiểm tra / ghi chú</th></tr>
+          <tr><td>Vật liệu QC</td><td class="c" id="pr_chk2_vatlieu">☐</td><td id="pr_note2_vatlieu"></td></tr>
+          <tr><td>Thuốc thử</td><td class="c" id="pr_chk2_thuocthu">☐</td><td id="pr_note2_thuocthu"></td></tr>
+          <tr><td>Hiệu chuẩn</td><td class="c" id="pr_chk2_hieuchuan">☐</td><td id="pr_note2_hieuchuan"></td></tr>
+          <tr><td>Bảo trì thiết bị</td><td class="c" id="pr_chk2_baotri">☐</td><td id="pr_note2_baotri"></td></tr>
+          <tr><td>Điều kiện môi trường</td><td class="c" id="pr_chk2_moitruong">☐</td><td id="pr_note2_moitruong"></td></tr>
+          <tr><td>Thao tác</td><td class="c" id="pr_chk2_thaotac">☐</td><td id="pr_note2_thaotac"></td></tr>
         </table>
       </div>
     </div>
 
     <!-- BƯỚC 3 -->
     <div class="pr-step">
-      <div class="pr-step-title"><span class="n">3</span> Chạy lại QC</div>
+      <div class="pr-step-title">3. Chạy lại QC</div>
       <div class="pr-step-body">
-        <div class="pr-row3">
-          <div class="pr-field"><span class="k">Mức QC chạy lại:</span><span class="v" id="pr_mucQCChayLai">&nbsp;</span></div>
-          <div class="pr-field"><span class="k">Giá trị đo được:</span><span class="v" id="pr_giaTriDo">&nbsp;</span></div>
-          <div class="pr-field"><span class="k">Thời điểm chạy lại:</span><span class="v" id="pr_thoiDiemChayLai">&nbsp;</span></div>
+        <div class="pr-line">
+          <div class="pr-f"><span class="k" style="font-weight:400">Mức QC chạy lại:</span><span class="v" id="pr_mucQCChayLai"></span></div>
+          <div class="pr-f"><span class="k" style="font-weight:400">Giá trị đo được:</span><span class="v" id="pr_giaTriDo"></span></div>
+          <div class="pr-f"><span class="k" style="font-weight:400">Thời điểm:</span><span class="v" id="pr_thoiDiemChayLai"></span></div>
         </div>
-        <div class="pr-conclusion">Kết luận: <span id="pr_b3">—</span></div>
+        <div class="pr-opts"><span class="lead">Kết luận:</span><span class="o" id="pr_b3_dat">☐ QC đạt</span><span class="o" id="pr_b3_khongdat">☐ QC vẫn không đạt → chuyển Bước 4</span></div>
       </div>
     </div>
 
     <!-- BƯỚC 4 -->
     <div class="pr-step">
-      <div class="pr-step-title"><span class="n">4</span> Xác minh nguyên nhân và đo lại Bias</div>
+      <div class="pr-step-title">4. Xác minh nguyên nhân và đo lại Bias</div>
       <div class="pr-step-body">
-        <div class="pr-chk"><span class="box" id="pr_chk4_1">☐</span><span class="lbl">Hiệu chuẩn lại thiết bị</span></div>
-        <div class="pr-chk"><span class="box" id="pr_chk4_2">☐</span><span class="lbl">Thay thuốc thử / điện cực / cartridge</span></div>
-        <div class="pr-chk"><span class="box" id="pr_chk4_3">☐</span><span class="lbl">Chạy mẫu kiểm tra độc lập (mẫu lưu / mẫu đối chứng đã biết giá trị)</span></div>
-        <div class="pr-chk"><span class="box" id="pr_chk4_4">☐</span><span class="lbl">Đối chiếu kết quả trên thiết bị khác / phương pháp khác</span></div>
-        <div class="pr-field" style="margin-top:5px;"><span class="k">Mô tả chi tiết hành động đã thực hiện:</span><span class="v" id="pr_moTa4">&nbsp;</span></div>
-
-        <div class="pr-field"><span class="k">Xu hướng QC trước sự cố:</span><span class="v" id="pr_xuHuongQCTruoc">&nbsp;</span></div>
-        <table class="pr-mini" style="margin-top:7px;">
-          <tr><th>IQC lúc sự cố</th><th>IQC sau KP (lần 1)</th><th>Đo lặp lần 2</th><th>Đo lặp lần 3</th><th>IQC target</th><th>Bias trước (%)</th><th>Bias sau (%)</th><th>Ngưỡng Bias (%)</th></tr>
+        <div class="pr-chk"><span class="box" id="pr_chk4_1">☐</span><span>Hiệu chuẩn lại thiết bị</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk4_2">☐</span><span>Thay thuốc thử / điện cực / cartridge</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk4_3">☐</span><span>Chạy mẫu kiểm tra độc lập (mẫu lưu / mẫu đối chứng đã biết giá trị)</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk4_4">☐</span><span>Đối chiếu kết quả trên thiết bị khác / phương pháp khác</span></div>
+        <div class="pr-long"><div class="k">Mô tả chi tiết hành động đã thực hiện:</div><div id="pr_moTa4"></div></div>
+        <div class="pr-field"><span class="k">Xu hướng QC trước sự cố (Levey-Jennings):</span><span class="v" id="pr_xuHuongQCTruoc"></span></div>
+        <table class="pr-mini" style="margin-top:6px;">
+          <tr><th class="c">IQC lúc sự cố</th><th class="c">IQC sau KP (lần 1)</th><th class="c">QC ca sau – điểm 2</th><th class="c">QC ca sau – điểm 3</th><th class="c">IQC target</th><th class="c">Bias trước (%)</th><th class="c">Bias sau (%)</th><th class="c">Ngưỡng Bias (%)</th></tr>
           <tr>
-            <td id="pr_iqcTruocKP">&nbsp;</td><td id="pr_iqcSauKP">&nbsp;</td><td id="pr_iqcSauKP2">&nbsp;</td><td id="pr_iqcSauKP3">&nbsp;</td><td id="pr_iqcTargetKP">&nbsp;</td>
-            <td id="pr_biasTruoc">&nbsp;</td><td id="pr_biasSau">&nbsp;</td><td id="pr_nguongBias">&nbsp;</td>
+            <td class="c" id="pr_iqcTruocKP"></td><td class="c" id="pr_iqcSauKP"></td><td class="c" id="pr_iqcSauKP2"></td><td class="c" id="pr_iqcSauKP3"></td><td class="c" id="pr_iqcTargetKP"></td>
+            <td class="c" id="pr_biasTruoc"></td><td class="c" id="pr_biasSau"></td><td class="c" id="pr_nguongBias"></td>
           </tr>
         </table>
-        <div class="pr-row2">
-          <div class="pr-conclusion">Kết luận Bias: <span id="pr_b4bias">—</span></div>
-          <div class="pr-conclusion">Bản chất sai số: <span id="pr_b4nature">—</span></div>
-        </div>
+        <div class="pr-opts"><span class="lead">Kết luận Bias:</span><span class="o" id="pr_b4bias_ok">☐ Đã về trong ngưỡng cho phép</span><span class="o" id="pr_b4bias_notok">☐ Vẫn vượt ngưỡng cho phép</span></div>
+        <div class="pr-opts"><span class="lead">Bản chất sai số:</span><span class="o" id="pr_b4nature_hethong">☐ Hệ thống</span><span class="o" id="pr_b4nature_ngaunhien">☐ Ngẫu nhiên</span></div>
 
-        <div id="pr_section43" style="margin-top:7px;">
-          <div style="font-weight:700; font-size:11.6px; margin-bottom:2px;">4.3. Xây lại giới hạn kiểm soát (trường hợp 8x trở lên)</div>
-          <div class="pr-chk"><span class="box" id="pr_chk4dk1">☐</span><span class="lbl">Điều kiện 1: Nguyên nhân dịch chuyển là thay đổi hợp lệ, có ghi nhận</span></div>
-          <div class="pr-chk"><span class="box" id="pr_chk4dk2">☐</span><span class="lbl">Điều kiện 2: Bias đo lại vẫn trong ngưỡng cho phép (≤ 1/4 TEa)</span></div>
-          <div class="pr-chk"><span class="box" id="pr_chk4dk3">☐</span><span class="lbl">Điều kiện 3: Đủ số liệu thống kê để tính mean/SD mới (tối thiểu ≈ 20 điểm QC)</span></div>
-          <div class="pr-row3" style="margin-top:4px;">
-            <div class="pr-field"><span class="k">Quyết định:</span><span class="v" id="pr_b4mean">&nbsp;</span></div>
-            <div class="pr-field"><span class="k">Mean mới:</span><span class="v" id="pr_meanMoi">&nbsp;</span></div>
-            <div class="pr-field"><span class="k">SD mới:</span><span class="v" id="pr_sdMoi">&nbsp;</span></div>
+        <div id="pr_section43" style="margin-top:6px;">
+          <div style="font-weight:700;">4.3. Xây lại giới hạn kiểm soát (trường hợp 8x trở lên)</div>
+          <div class="pr-chk"><span class="box" id="pr_chk4dk1">☐</span><span>Điều kiện 1: Nguyên nhân dịch chuyển là thay đổi hợp lệ, có ghi nhận</span></div>
+          <div class="pr-chk"><span class="box" id="pr_chk4dk2">☐</span><span>Điều kiện 2: Bias đo lại vẫn trong ngưỡng cho phép (≤ 1/4 TEa)</span></div>
+          <div class="pr-chk"><span class="box" id="pr_chk4dk3">☐</span><span>Điều kiện 3: Đủ số liệu thống kê để tính mean/SD mới (tối thiểu ≈ 20 điểm QC)</span></div>
+          <div class="pr-opts"><span class="lead">Quyết định:</span><span class="o" id="pr_b4mean_reset">☐ Xây lại mean/SD</span><span class="o" id="pr_b4mean_noreset">☐ Không set mean mới</span><span class="o" id="pr_b4mean_na">☐ Không áp dụng</span></div>
+          <div class="pr-line">
+            <div class="pr-f"><span class="k" style="font-weight:400">Mean mới:</span><span class="v" id="pr_meanMoi"></span></div>
+            <div class="pr-f"><span class="k" style="font-weight:400">SD mới:</span><span class="v" id="pr_sdMoi"></span></div>
           </div>
         </div>
       </div>
@@ -1171,59 +1205,56 @@
 
     <!-- BƯỚC 5 -->
     <div class="pr-step">
-      <div class="pr-step-title"><span class="n">5</span> Quyết định xử lý kết quả bệnh nhân</div>
+      <div class="pr-step-title">5. Quyết định xử lý kết quả bệnh nhân</div>
       <div class="pr-step-body">
-        <div class="pr-row3">
-          <div class="pr-field"><span class="k">Lần QC đạt gần nhất:</span><span class="v" id="pr_lanQCDatGanNhat">&nbsp;</span></div>
-          <div class="pr-field"><span class="k">Thời điểm khắc phục xong:</span><span class="v" id="pr_thoiDiemKhacPhucXong">&nbsp;</span></div>
-          <div class="pr-field"><span class="k">Số KQ BN bị ảnh hưởng:</span><span class="v" id="pr_soKQAnhHuong">&nbsp;</span></div>
-        </div>
+        <div class="pr-field"><span class="k">Lần QC đạt gần nhất trước sự cố:</span><span class="v" id="pr_lanQCDatGanNhat"></span></div>
+        <div class="pr-field"><span class="k">Thời điểm QC đạt trở lại / khắc phục xong:</span><span class="v" id="pr_thoiDiemKhacPhucXong"></span></div>
+        <div class="pr-field"><span class="k">Số kết quả bệnh nhân trong khoảng ảnh hưởng:</span><span class="v" id="pr_soKQAnhHuong"></span></div>
         <table class="pr-mini" style="margin-top:6px;">
-          <tr><th>TEa (%)</th><th>SD/CV nội bộ (%)</th><th>ΔSEcrit</th><th>ΔREcrit</th><th>SEobs</th><th>REobs</th></tr>
-          <tr>
-            <td id="pr_tea5">&nbsp;</td><td id="pr_sd5">&nbsp;</td><td id="pr_dSEcrit">&nbsp;</td>
-            <td id="pr_dREcrit">&nbsp;</td><td id="pr_seObs">&nbsp;</td><td id="pr_reObs">&nbsp;</td>
-          </tr>
+          <tr><th class="c">TEa (%)</th><th class="c">SD/CV nội bộ (%)</th><th class="c">ΔSEcrit</th><th class="c">ΔREcrit</th><th class="c">SEobs</th><th class="c">REobs</th></tr>
+          <tr><td class="c" id="pr_tea5"></td><td class="c" id="pr_sd5"></td><td class="c" id="pr_dSEcrit"></td><td class="c" id="pr_dREcrit"></td><td class="c" id="pr_seObs"></td><td class="c" id="pr_reObs"></td></tr>
         </table>
-        <div class="pr-conclusion">Kết luận mức nguy cơ: <span id="pr_b5">—</span></div>
-        <div class="pr-field" style="margin-top:5px;"><span class="k">Danh sách/khoảng KQ được rà soát:</span><span class="v" id="pr_danhSachRaSoat">&nbsp;</span></div>
-        <div class="pr-field"><span class="k">Đã thông báo lâm sàng / ban hành lại KQ:</span><span class="v" id="pr_thongBaoLamSang">&nbsp;</span></div>
+        <div class="pr-opts"><span class="lead">Kết luận mức nguy cơ:</span><span class="o" id="pr_b5_thap">☐ THẤP — rà soát mức thông thường</span><span class="o" id="pr_b5_cao">☐ CAO — rà soát toàn bộ + thông báo lâm sàng</span></div>
+        <div class="pr-long"><div class="k">Danh sách/khoảng kết quả bệnh nhân được rà soát:</div><div id="pr_danhSachRaSoat"></div></div>
+        <div class="pr-long"><div class="k">Đã thông báo lâm sàng / ban hành lại kết quả chỉnh sửa:</div><div id="pr_thongBaoLamSang"></div></div>
       </div>
     </div>
 
     <!-- BƯỚC 6 -->
     <div class="pr-step">
-      <div class="pr-step-title"><span class="n">6</span> Ghi nhận sự cố và hành động khắc phục / phòng ngừa</div>
+      <div class="pr-step-title">6. Ghi nhận sự cố và hành động khắc phục / phòng ngừa</div>
       <div class="pr-step-body">
-        <div class="pr-field"><span class="k">Nguyên nhân gốc (root cause):</span><span class="v" id="pr_nguyenNhanGoc">&nbsp;</span></div>
-        <div class="pr-field"><span class="k">Hành động khắc phục đã thực hiện:</span><span class="v" id="pr_hanhDongKP">&nbsp;</span></div>
-        <div class="pr-field"><span class="k">Hành động phòng ngừa đề xuất:</span><span class="v" id="pr_hanhDongPN">&nbsp;</span></div>
-        <div class="pr-chk" style="margin-top:4px;"><span class="box" id="pr_chk6_1">☐</span><span class="lbl">Đã cập nhật quy trình nội bộ (nếu cần)</span></div>
-        <div class="pr-chk"><span class="box" id="pr_chk6_2">☐</span><span class="lbl">Đã đánh giá lại Bias trước khi trả kết quả thường quy (nếu liên quan lô mới/IQC lệch kéo dài)</span></div>
-        <div class="pr-chk"><span class="box" id="pr_chk6_3">☐</span><span class="lbl">Đã đề xuất rà soát lại bảng TEa/ngân sách sai số cho xét nghiệm này</span></div>
+        <div class="pr-long"><div class="k">Nguyên nhân gốc (root cause):</div><div id="pr_nguyenNhanGoc"></div></div>
+        <div class="pr-long"><div class="k">Hành động khắc phục đã thực hiện:</div><div id="pr_hanhDongKP"></div></div>
+        <div class="pr-long"><div class="k">Hành động phòng ngừa đề xuất:</div><div id="pr_hanhDongPN"></div></div>
+        <div class="pr-chk" style="margin-top:4px;"><span class="box" id="pr_chk6_1">☐</span><span>Đã cập nhật quy trình nội bộ (nếu cần)</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk6_2">☐</span><span>Đã đánh giá lại Bias trước khi trả kết quả thường quy (nếu liên quan lô mới / IQC lệch kéo dài)</span></div>
+        <div class="pr-chk"><span class="box" id="pr_chk6_3">☐</span><span>Đã đề xuất rà soát lại bảng TEa/ngân sách sai số cho xét nghiệm này</span></div>
+        <div class="pr-opts" style="margin-top:8px;"><span class="lead">Đánh giá hiệu quả hành động khắc phục:</span><span class="o">☐ Đạt</span><span class="o">☐ Không đạt</span></div>
       </div>
     </div>
 
     <!-- KÝ DUYỆT -->
     <div class="pr-sign">
-      <div class="box">
-        <div class="role">NGƯỜI THỰC HIỆN</div>
+      <div class="date">Ngày …… tháng …… năm 20……</div>
+      <div>
+        <div class="role">Người thực hiện</div>
         <div class="sub">(Ký, ghi rõ họ tên)</div>
-        <div class="name" id="pr_kyThucHien">&nbsp;</div>
+        <div class="name" id="pr_kyThucHien"></div>
       </div>
-      <div class="box">
-        <div class="role">PHỤ TRÁCH QC</div>
+      <div>
+        <div class="role">Phụ trách QC</div>
         <div class="sub">(Ký, ghi rõ họ tên)</div>
-        <div class="name" id="pr_kyPhuTrachQC">&nbsp;</div>
+        <div class="name" id="pr_kyPhuTrachQC"></div>
       </div>
-      <div class="box">
-        <div class="role">TRƯỞNG KHOA / GIÁM ĐỐC PXN</div>
-        <div class="sub">(Ký, ghi rõ họ tên, đóng dấu nếu có)</div>
-        <div class="name" id="pr_kyPheDuyet">&nbsp;</div>
+      <div>
+        <div class="role">Lãnh đạo Khoa</div>
+        <div class="sub">(Ký, ghi rõ họ tên)</div>
+        <div class="name" id="pr_kyPheDuyet"></div>
       </div>
     </div>
 
-    <div class="pr-foot">In từ IQC Dashboard lúc <span id="pr_printedAt"></span> — Mã sự cố <span id="pr_footMaSuCo"></span></div>
+    <div class="pr-foot">Mã sự cố <span id="pr_footMaSuCo"></span> · in từ IQC Dashboard lúc <span id="pr_printedAt"></span></div>
   </div>
 </div>
 
@@ -2921,6 +2952,7 @@ function updateB4NatureSuggestion(){
   ngaunhienLabel.classList.remove('auto-picked');
 
   if(!ruleNature && !trendNature && !repeat.nature){
+    scheduleSuggest();
     hint.innerHTML = '🤖 Nhập <b>Quy tắc vi phạm</b> ở phần thông tin chung phía trên, và/hoặc <b>xu hướng QC trước sự cố</b> (miễn phí, xem lại biểu đồ đã có) để hệ thống gợi ý bản chất sai số — bản chất sai số không nên suy ra chỉ từ 1 điểm Bias.';
     return;
   }
@@ -2964,6 +2996,7 @@ function updateB4NatureSuggestion(){
   hint.innerHTML = '🔎 Gợi ý (dựa trên dữ liệu, <b>bạn vẫn cần xác nhận bằng chuyên môn</b>): ' + reasonParts.join('; ') + '. ' +
     (conflict ? '⚠️ Các bằng chứng đang <b>không đồng thuận</b> — hãy tự đánh giá thêm trước khi chọn. ' : '') +
     (b4natureManualOverride ? '' : '<a href="javascript:void(0)" onclick="onB4NatureManualPick()" style="color:var(--blue); text-decoration:underline;">Tôi tự chọn theo chuyên môn</a>');
+  scheduleSuggest();
 }
 
 
@@ -3370,11 +3403,31 @@ function prSetCheck(id, checked){
   const el = document.getElementById(id);
   if(el) el.textContent = checked ? '☑' : '☐';
 }
+/* Trường văn bản dài: có nội dung thì in nguyên văn, trống thì để 2 dòng chấm để viết tay */
+function prSetLong(id, val, blankLines){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const s = (val === undefined || val === null) ? '' : String(val).trim();
+  if(s){ el.innerHTML = '<div class="txt"></div>'; el.firstChild.textContent = s; }
+  else { el.innerHTML = '<div class="ln"></div>'.repeat(blankLines || 2); }
+}
+/* Lựa chọn dạng ☐/☑ như biểu mẫu giấy */
+function prSetOpts(prefix, options, value){
+  Object.keys(options).forEach(k=>{
+    const el = document.getElementById(prefix + '_' + k);
+    if(el) el.textContent = (value === k ? '☑ ' : '☐ ') + options[k];
+  });
+}
+function fmtDateVN(v){
+  if(!v) return '';
+  const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?/);
+  if(!m) return v;
+  return m[3] + '/' + m[2] + '/' + m[1] + (m[4] ? ' ' + m[4] : '');
+}
 
 function populatePrintView(data){
-  // Header / meta
   prSetText('pr_maSuCo', data.maSuCo);
-  prSetText('pr_ngay', data.ngay);
+  prSetText('pr_ngay', fmtDateVN(data.ngay));
   prSetText('pr_gio', data.gio);
   prSetText('pr_caLamViec', data.caLamViec);
   prSetText('pr_xetNghiem', data.xetNghiem);
@@ -3402,66 +3455,329 @@ function populatePrintView(data){
   prSetText('pr_mucQCChayLai', data.mucQCChayLai);
   prSetText('pr_giaTriDo', data.giaTriDo);
   prSetText('pr_thoiDiemChayLai', data.thoiDiemChayLai);
-  prSetText('pr_b3', PR_MAP_B3[data.b3] || '—');
+  prSetOpts('pr_b3', {dat:'QC đạt', khongdat:'QC vẫn không đạt → chuyển Bước 4'}, data.b3);
 
   // Bước 4
   prSetCheck('pr_chk4_1', data.chk4_1);
   prSetCheck('pr_chk4_2', data.chk4_2);
   prSetCheck('pr_chk4_3', data.chk4_3);
   prSetCheck('pr_chk4_4', data.chk4_4);
-  prSetText('pr_moTa4', data.moTa4);
+  prSetLong('pr_moTa4', data.moTa4, 2);
   prSetText('pr_xuHuongQCTruoc', PR_MAP_TREND[data.xuHuongQCTruoc] || '');
-  prSetText('pr_iqcTruocKP', data.iqcTruocKP);
-  prSetText('pr_iqcSauKP', data.iqcSauKP);
-  prSetText('pr_iqcSauKP2', data.iqcSauKP2);
-  prSetText('pr_iqcSauKP3', data.iqcSauKP3);
-  prSetText('pr_iqcTargetKP', data.iqcTargetKP);
-  prSetText('pr_biasTruoc', data.biasTruoc);
-  prSetText('pr_biasSau', data.biasSau);
-  prSetText('pr_nguongBias', data.nguongBias);
-  prSetText('pr_b4bias', PR_MAP_B4BIAS[data.b4bias] || '—');
-  prSetText('pr_b4nature', PR_MAP_B4NATURE[data.b4nature] || '—');
+  ['iqcTruocKP','iqcSauKP','iqcSauKP2','iqcSauKP3','iqcTargetKP','biasTruoc','biasSau','nguongBias'].forEach(k => prSetText('pr_'+k, data[k]));
+  prSetOpts('pr_b4bias', {ok:'Đã về trong ngưỡng cho phép', notok:'Vẫn vượt ngưỡng cho phép'}, data.b4bias);
+  prSetOpts('pr_b4nature', {hethong:'Hệ thống', ngaunhien:'Ngẫu nhiên'}, data.b4nature);
 
-  const isSection43 = !!(data.chk4dk1 || data.chk4dk2 || data.chk4dk3 || (data.b4mean && data.b4mean !== 'na'));
+  const isSection43 = isSystematicRule(data.quyTac) || !!(data.chk4dk1 || data.chk4dk2 || data.chk4dk3 || (data.b4mean && data.b4mean !== 'na'));
   const sec43 = document.getElementById('pr_section43');
   if(sec43) sec43.style.display = isSection43 ? 'block' : 'none';
   prSetCheck('pr_chk4dk1', data.chk4dk1);
   prSetCheck('pr_chk4dk2', data.chk4dk2);
   prSetCheck('pr_chk4dk3', data.chk4dk3);
-  prSetText('pr_b4mean', PR_MAP_B4MEAN[data.b4mean] || '—');
+  prSetOpts('pr_b4mean', {reset:'Xây lại mean/SD', noreset:'Không set mean mới', na:'Không áp dụng'}, data.b4mean);
   prSetText('pr_meanMoi', data.meanMoi);
   prSetText('pr_sdMoi', data.sdMoi);
 
   // Bước 5
-  prSetText('pr_lanQCDatGanNhat', data.lanQCDatGanNhat);
-  prSetText('pr_thoiDiemKhacPhucXong', data.thoiDiemKhacPhucXong);
+  prSetText('pr_lanQCDatGanNhat', fmtDateVN(data.lanQCDatGanNhat));
+  prSetText('pr_thoiDiemKhacPhucXong', fmtDateVN(data.thoiDiemKhacPhucXong));
   prSetText('pr_soKQAnhHuong', data.soKQAnhHuong);
-  prSetText('pr_tea5', data.tea5);
-  prSetText('pr_sd5', data.sd5);
-  prSetText('pr_dSEcrit', data.dSEcrit);
-  prSetText('pr_dREcrit', data.dREcrit);
-  prSetText('pr_seObs', data.seObs);
-  prSetText('pr_reObs', data.reObs);
-  prSetText('pr_b5', PR_MAP_B5[data.b5] || '—');
-  prSetText('pr_danhSachRaSoat', data.danhSachRaSoat);
-  prSetText('pr_thongBaoLamSang', data.thongBaoLamSang);
+  ['tea5','sd5','dSEcrit','dREcrit','seObs','reObs'].forEach(k => prSetText('pr_'+k, data[k]));
+  prSetOpts('pr_b5', {thap:'THẤP — rà soát mức thông thường', cao:'CAO — rà soát toàn bộ + thông báo lâm sàng'}, data.b5);
+  prSetLong('pr_danhSachRaSoat', data.danhSachRaSoat, 2);
+  prSetLong('pr_thongBaoLamSang', data.thongBaoLamSang, 1);
 
   // Bước 6
-  prSetText('pr_nguyenNhanGoc', data.nguyenNhanGoc);
-  prSetText('pr_hanhDongKP', data.hanhDongKP);
-  prSetText('pr_hanhDongPN', data.hanhDongPN);
+  prSetLong('pr_nguyenNhanGoc', data.nguyenNhanGoc, 2);
+  prSetLong('pr_hanhDongKP', data.hanhDongKP, 3);
+  prSetLong('pr_hanhDongPN', data.hanhDongPN, 2);
   prSetCheck('pr_chk6_1', data.chk6_1);
   prSetCheck('pr_chk6_2', data.chk6_2);
   prSetCheck('pr_chk6_3', data.chk6_3);
 
-  // Ký duyệt — chỉ hiện tên nếu đã nhập, để trống cho ký tay nếu chưa có
-  prSetText('pr_kyThucHien', data.kyThucHien);
-  prSetText('pr_kyPhuTrachQC', data.kyPhuTrachQC);
-  prSetText('pr_kyPheDuyet', data.nguoiPheDuyet || data.kyPheDuyet);
+  // Ký duyệt — để trống nếu chưa nhập, để ký tay
+  prSetText('pr_kyThucHien', data.kyThucHien || data.nguoiPhatHien);
+  prSetText('pr_kyPhuTrachQC', data.kyPhuTrachQC || data.phuTrachQC);
+  prSetText('pr_kyPheDuyet', data.kyPheDuyet || data.nguoiPheDuyet);
 
   prSetText('pr_footMaSuCo', data.maSuCo || currentId || '');
   prSetText('pr_printedAt', new Date().toLocaleString('vi-VN'));
-  prSetText('prIssueDate', new Date().toLocaleDateString('vi-VN'));
+}
+
+/* ============================================================
+   GỢI Ý NGUYÊN NHÂN & HÀNH ĐỘNG KHẮC PHỤC / PHÒNG NGỪA
+   Cơ sở tri thức dựa trên: Westgard (Basic QC Practices; Westgard Rules),
+   CLSI C24-Ed4, CLSI EP23-A, CLSI EP26-A, CLSI GP40, ISO 15189:2022,
+   QĐ 2429/QĐ-BYT và hướng dẫn của nhà sản xuất.
+   Bộ máy chấm điểm theo: bản chất sai số, quy tắc vi phạm, số mức QC vi phạm,
+   kết quả kiểm tra Bước 2, nhóm xét nghiệm. Gợi ý KHÔNG thay thế đánh giá chuyên môn.
+============================================================ */
+const SG_REFS = {
+  WG:  'Westgard JO. Basic QC Practices, 4th ed. Westgard QC, 2016; westgard.com — “Westgard Rules” và hướng dẫn xử lý khi QC ngoài kiểm soát.',
+  C24: 'CLSI C24 – 4th ed. Statistical Quality Control for Quantitative Measurement Procedures: Principles and Definitions, 2016.',
+  EP23:'CLSI EP23-A. Laboratory Quality Control Based on Risk Management, 2011.',
+  EP26:'CLSI EP26-A. User Evaluation of Between-Reagent Lot Variation, 2013.',
+  GP40:'CLSI GP40-A4. Preparation and Testing of Reagent Water in the Clinical Laboratory.',
+  ISO: 'ISO 15189:2022 — 7.3.7.2 Kiểm soát chất lượng nội bộ; 7.4.1.8 Sửa đổi kết quả đã báo cáo; 7.5 Công việc không phù hợp; 8.7 Sự không phù hợp và hành động khắc phục.',
+  BYT: 'Quyết định 2429/QĐ-BYT (2017) — Tiêu chí đánh giá mức chất lượng phòng xét nghiệm y học.',
+  IFU: 'Hướng dẫn sử dụng (IFU) và tài liệu xử lý sự cố của nhà sản xuất thiết bị / thuốc thử / vật liệu QC.'
+};
+const SG_REF_ORDER = ['WG','C24','EP23','EP26','GP40','ISO','BYT','IFU'];
+const SG_REF_LABEL = {WG:'Westgard',C24:'CLSI C24',EP23:'CLSI EP23',EP26:'CLSI EP26',GP40:'CLSI GP40',ISO:'ISO 15189',BYT:'QĐ 2429',IFU:'IFU hãng'};
+
+/* nat: S = hệ thống, R = ngẫu nhiên, B = cả hai. fac: nhóm yếu tố ở Bước 2. grp: nhóm xét nghiệm (chỉ áp dụng cho nhóm đó). */
+const SG_CAUSES = [
+  {id:'qcmat', nat:'S', fac:'vatlieu', refs:['WG','C24','IFU'],
+   text:'Vật liệu QC biến chất: quá thời gian ổn định sau mở/hoàn nguyên, bảo quản sai nhiệt độ hoặc bay hơi do để mở nắp',
+   ca:['Mở lọ QC mới cùng lô, chuẩn bị đúng IFU, rồi chạy lại tất cả các mức QC'],
+   pn:['Ghi ngày mở và hạn dùng sau mở trên từng lọ QC; chia aliquot đông lạnh nếu IFU cho phép; giám sát nhiệt độ tủ bảo quản QC']},
+  {id:'qcprep', nat:'R', fac:'vatlieu', fac2:'thaotac', refs:['WG','IFU'],
+   text:'Hoàn nguyên/trộn mẫu QC không đúng: sai thể tích dung môi, trộn chưa đều hoặc tạo bọt, chưa đủ thời gian cân bằng về nhiệt độ phòng',
+   ca:['Chuẩn bị lại QC theo IFU: pipet thể tích chuẩn xác, đảo nhẹ không tạo bọt, chờ đủ thời gian cân bằng rồi chạy lại'],
+   pn:['Bổ sung hướng dẫn công việc (WI) có hình ảnh cho bước hoàn nguyên QC; đào tạo lại và đánh giá năng lực nhân viên liên quan']},
+  {id:'reaglot', nat:'S', fac:'thuocthu', refs:['EP26','C24','IFU'],
+   text:'Thay lô thuốc thử hoặc lô chất chuẩn mới chưa được kiểm tra chấp nhận lô (lot-to-lot), gây dịch chuyển giá trị',
+   ca:['Hiệu chuẩn lại với lô thuốc thử mới, chạy QC các mức; đối chiếu một số mẫu bệnh nhân giữa lô cũ và lô mới nếu còn lô cũ'],
+   pn:['Áp dụng quy trình chấp nhận lô thuốc thử mới bằng mẫu bệnh nhân song song lô cũ–lô mới trước khi đưa vào sử dụng (CLSI EP26)']},
+  {id:'reagdeg', nat:'S', fac:'thuocthu', refs:['WG','IFU'],
+   text:'Thuốc thử xuống cấp: quá thời gian ổn định trên máy, bay hơi, nhiễm bẩn hoặc bảo quản sai nhiệt độ',
+   ca:['Thay lọ/hộp thuốc thử mới, kiểm tra hạn ổn định trên máy và nhiệt độ ngăn thuốc thử, chạy lại QC'],
+   pn:['Ghi ngày nạp thuốc thử lên máy; cài cảnh báo hết hạn ổn định trên phần mềm thiết bị; theo dõi nhiệt độ ngăn lạnh thuốc thử']},
+  {id:'cal', nat:'S', fac:'hieuchuan', refs:['WG','C24','IFU'],
+   text:'Hiệu chuẩn không đạt hoặc đường chuẩn đã trôi / quá chu kỳ hiệu chuẩn; chất chuẩn hoàn nguyên sai hoặc đổi lô chất chuẩn',
+   ca:['So sánh dữ liệu hiệu chuẩn hiện tại (factor, độ dốc, blank) với lần trước; hiệu chuẩn lại bằng chất chuẩn mới hoàn nguyên; xác nhận bằng QC ≥ 2 mức'],
+   pn:['Thiết lập tiêu chí chấp nhận hiệu chuẩn (mức biến động factor/độ dốc cho phép so với lần trước); tuân thủ chu kỳ hiệu chuẩn; ghi nhận lô chất chuẩn']},
+  {id:'optic', nat:'B', fac:'baotri', refs:['WG','IFU'],
+   text:'Hệ quang học: đèn quang kế suy giảm năng lượng, cuvette bẩn hoặc xước',
+   ca:['Kiểm tra năng lượng đèn/photometer check và cell blank; thay đèn hoặc rửa/thay cuvette theo hướng dẫn hãng, rồi chạy lại QC'],
+   pn:['Thay đèn theo số giờ khuyến cáo; thực hiện photometer/cuvette check định kỳ trong lịch bảo trì']},
+  {id:'pipet', nat:'R', fac:'baotri', refs:['WG','IFU'],
+   text:'Hệ thống hút – phân phối: kim hút mẫu/thuốc thử tắc, cong hoặc bẩn; xi-lanh, van rò rỉ; bọt khí trong đường ống',
+   ca:['Kiểm tra trực quan, rửa hoặc thay kim hút; xả khí (prime) đường ống; kiểm tra rò rỉ xi-lanh/van; chạy lại QC'],
+   pn:['Thực hiện đầy đủ bảo trì hằng ngày/tuần theo checklist; theo dõi cảnh báo áp lực hút và phát hiện cục đông']},
+  {id:'temp', nat:'B', fac:'moitruong', refs:['WG','IFU'],
+   text:'Nhiệt độ khay phản ứng hoặc nhiệt độ phòng dao động ngoài khoảng cho phép',
+   ca:['Kiểm tra log nhiệt độ khay phản ứng và nhiệt độ phòng; khắc phục điều hoà/hệ thống làm mát rồi chạy lại QC'],
+   pn:['Giám sát nhiệt độ – độ ẩm phòng liên tục, có ngưỡng cảnh báo và hồ sơ theo dõi']},
+  {id:'power', nat:'R', fac:'moitruong', refs:['GP40','IFU'],
+   text:'Nguồn điện không ổn định (sụt áp, chập chờn) hoặc nước khử ion không đạt chất lượng',
+   ca:['Kiểm tra UPS/ổn áp; đo độ dẫn điện (điện trở suất) nước, thay lõi lọc nếu không đạt; chạy lại QC'],
+   pn:['Theo dõi chất lượng nước hằng ngày theo CLSI GP40; bảo trì hệ thống lọc nước và UPS định kỳ']},
+  {id:'operator', nat:'R', fac:'thaotac', refs:['WG','ISO'],
+   text:'Lỗi thao tác: đặt nhầm vị trí hoặc nhầm mức QC, nhập sai lô/giá trị đích, dùng nhầm cup/ống',
+   ca:['Kiểm tra lại vị trí, mã vạch, lô QC và giá trị đích đang cài trên máy/LIS; chạy lại đúng mức QC'],
+   pn:['Dùng mã vạch cho mẫu QC; kiểm tra chéo khi cài lô QC mới; đào tạo và đánh giá năng lực định kỳ (ISO 15189:2022 mục 6.2)']},
+  {id:'targets', nat:'B', fac:'vatlieu', refs:['C24','WG'],
+   text:'Giá trị đích/SD của QC chưa phù hợp: dùng khoảng của nhà sản xuất thay vì dữ liệu nội bộ, hoặc SD quá hẹp gây báo động giả',
+   ca:['Đối chiếu mean/SD đang dùng với dữ liệu tích luỹ ≥ 20 điểm; không tự ý nới SD để QC “đạt”'],
+   pn:['Thiết lập mean/SD nội bộ từ ≥ 20 lượt chạy cho mỗi lô QC và cập nhật định kỳ (CLSI C24)']},
+  // —— theo nhóm xét nghiệm ——
+  {id:'ise', grp:'ise', nat:'B', fac:'baotri', refs:['IFU','WG'],
+   text:'Điện cực chọn lọc ion (ISE) lão hoá hoặc bám protein; dung dịch điện cực tham chiếu cạn; bọt khí trong buồng đo',
+   ca:['Rửa điện cực bằng dung dịch làm sạch, kiểm tra độ dốc (slope); thay điện cực/dung dịch tham chiếu nếu slope ngoài khoảng; hiệu chuẩn lại'],
+   pn:['Theo dõi xu hướng slope điện cực; thay điện cực theo tuổi thọ hoặc số mẫu khuyến cáo']},
+  {id:'enz', grp:'enzyme', nat:'S', fac:'vatlieu', refs:['IFU','WG'],
+   text:'Hoạt tính enzym trong QC/thuốc thử giảm dần theo nhiệt độ và thời gian sau hoàn nguyên',
+   ca:['Dùng lọ QC mới hoàn nguyên; kiểm tra nhiệt độ phản ứng 37 °C của khay phản ứng; chạy lại QC'],
+   pn:['Rút ngắn thời gian sử dụng QC enzym sau mở theo IFU; bảo quản lạnh và tránh ánh sáng đúng quy định']},
+  {id:'imm', grp:'immuno', nat:'S', fac:'thuocthu', refs:['IFU'],
+   text:'Miễn dịch: vi hạt/hạt từ lắng chưa được trộn, đường chuẩn quá hạn theo lô, dung dịch rửa hoặc chất nền hết hạn',
+   ca:['Trộn lại hoặc thay hộp thuốc thử; kiểm tra hạn đường chuẩn và hiệu chuẩn lại; kiểm tra dung dịch rửa, chất nền'],
+   pn:['Theo dõi hạn đường chuẩn theo lô trên phần mềm thiết bị; lập lịch hiệu chuẩn chủ động']},
+  {id:'heme', grp:'heme', nat:'B', fac:'vatlieu', refs:['IFU'],
+   text:'Huyết học: QC máu toàn phần chưa về nhiệt độ phòng hoặc trộn chưa đủ; tắc aperture; dung dịch pha loãng/ly giải hết hạn, background cao',
+   ca:['Để QC về nhiệt độ phòng và trộn theo IFU; chạy chu trình làm sạch/rửa aperture; kiểm tra background, thay hoá chất nếu cần'],
+   pn:['Tuân thủ thời gian ủ – trộn QC huyết học; bảo trì làm sạch định kỳ theo hãng']},
+  {id:'coag', grp:'coag', nat:'S', fac:'thuocthu', refs:['IFU'],
+   text:'Đông máu: plasma QC hoàn nguyên quá thời gian ổn định; thuốc thử PT/APTT quá ổn định sau mở; đổi lô thromboplastin (ISI khác)',
+   ca:['Hoàn nguyên QC mới, thay thuốc thử; với PT kiểm tra ISI/MNPT của lô đang dùng đã được cập nhật trên máy'],
+   pn:['Kiểm soát thời gian ổn định thuốc thử đông máu trên máy; xác minh ISI/MNPT khi đổi lô']}
+];
+
+const SG_RULES = [
+  {k:'1:2s', nat:null, note:'Quy tắc cảnh báo — không dùng để loại lượt chạy; cần soát theo các quy tắc khác trước khi kết luận.', boost:{targets:2}},
+  {k:'1:3s', nat:'R', note:'Thường do sai số ngẫu nhiên lớn, cũng có thể là sai số hệ thống lớn.', boost:{qcprep:1, operator:1, pipet:1, cal:1}},
+  {k:'r:4s', nat:'R', note:'Đặc trưng của sai số ngẫu nhiên (độ chụm kém) trong cùng lượt chạy.', boost:{pipet:2, qcprep:2, operator:2, power:2}},
+  {k:'2:2s', nat:'S', note:'Sai số hệ thống.', boost:{reaglot:2, cal:2, qcmat:1}},
+  {k:'4:1s', nat:'S', note:'Sai số hệ thống mức nhỏ – trung bình.', boost:{cal:2, reagdeg:1, reaglot:1}},
+  {k:'7t',  nat:'S', note:'Xu hướng (trend) trôi dần — thường do thuốc thử, đèn, chất chuẩn hoặc vật liệu QC xuống cấp từ từ.', boost:{reagdeg:2, optic:2, cal:2, qcmat:2, enz:1}},
+  {k:'x',   nat:'S', note:'Dịch chuyển (shift) — giá trị nằm liên tiếp một phía của mean, thường sau thay đổi lô hoặc hiệu chuẩn.', boost:{reaglot:2, cal:2, qcmat:1}, re:/(^|[^0-9])(8|9|10|12)\s*x/}
+];
+
+const SG_GROUPS = {
+  ise:['na','k','cl','natri','kali','clo','ise','dien giai','ca ion','ica','li','lithium'],
+  enzyme:['ast','alt','got','gpt','alp','ggt','ck','ck mb','ldh','amylase','lipase','che','cholinesterase'],
+  immuno:['tsh','ft3','ft4','t3','t4','troponin','hs troponin','hbsag','afp','cea','ca 125','ca 19 9','ca 15 3','psa','ferritin','procalcitonin','pct','hcg','beta hcg','cortisol','insulin','vitamin d','nt probnp','probnp','hiv','hcv','anti hcv','anti hbs','il 6','folate','vitamin b12'],
+  heme:['wbc','rbc','hgb','hb','hct','plt','mcv','tieu cau','bach cau','hong cau','cong thuc mau','huyet do','tong phan tich te bao mau'],
+  coag:['pt','aptt','inr','fibrinogen','tt','d dimer','thoi gian prothrombin']
+};
+const SG_GROUP_LABEL = {ise:'Điện giải (ISE)', enzyme:'Enzym', immuno:'Miễn dịch', heme:'Huyết học', coag:'Đông máu'};
+const SG_FAC_LABEL = {vatlieu:'Vật liệu QC', thuocthu:'Thuốc thử', hieuchuan:'Hiệu chuẩn', baotri:'Bảo trì thiết bị', moitruong:'Môi trường', thaotac:'Thao tác'};
+const SG_ABN = ['khong dat','het han','qua han','hong','loi','sai','moi thay','thay moi','thay lo','doi lo','lo moi','bat thuong','nhiem','bot khi','van duc','tac','ro ri','mat dien','sut ap','canh bao','chua','khong on dinh','dao dong','vuot','lech'];
+
+let sgState = {sig:'', checked:new Map(), view:null};
+
+function sgHas(norm, kw){ return (' ' + norm + ' ').includes(' ' + kw + ' '); }
+function sgGroupOf(xn){
+  const n = normalizeTestName(xn);
+  if(!n) return '';
+  for(const g of Object.keys(SG_GROUPS)){ if(SG_GROUPS[g].some(kw => n === kw || sgHas(n, kw))) return g; }
+  return '';
+}
+function sgParseDate(s){
+  const t = String(s||'');
+  let m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  m = t.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/); if(m) return new Date(+m[3], +m[2]-1, +m[1]);
+  return null;
+}
+function sgFactorStatus(d){
+  const out = {};
+  Object.keys(SG_FAC_LABEL).forEach(f=>{
+    const note = d['note2_'+f] || '';
+    const n = normalizeTestName(note);
+    let st = d['chk2_'+f] ? 'ok' : 'unk', detail = '';
+    if(n && SG_ABN.some(kw => sgHas(n, kw))){ st = 'abn'; detail = note; }
+    if(f === 'hieuchuan'){
+      const cd = sgParseDate(note), inc = sgParseDate(d.ngay);
+      if(cd && inc){
+        const days = Math.round((inc - cd) / 86400000);
+        if(days >= 0 && days <= 7){ st = 'abn'; detail = 'hiệu chuẩn ngày ' + note.trim() + ' (' + days + ' ngày trước sự cố)'; }
+      }
+    }
+    out[f] = {st, detail};
+  });
+  return out;
+}
+function sgLevels(muc){
+  const s = String(muc||'');
+  const nums = new Set();
+  (s.match(/(m[uứ]c|level|lv|l)\s*\.?\s*(\d)/gi) || []).forEach(x => nums.add(x.replace(/\D/g,'')));
+  if(/c[aả]\s*(2|3|hai|ba)|t[aấ]t c[aả]|all|1\s*[+&,và]\s*2/i.test(s)) return Math.max(2, nums.size);
+  return nums.size;
+}
+
+function sgAnalyze(){
+  const d = getFormData();
+  const rule = String(d.quyTac||'').toLowerCase().replace(/\s+/g,'');
+  const rules = SG_RULES.filter(r => r.re ? r.re.test(rule) : (r.k !== 'x' && rule.includes(r.k)));
+  // Bản chất sai số: lựa chọn ở Bước 4 > quy tắc > xu hướng
+  let nature = d.b4nature === 'hethong' ? 'S' : d.b4nature === 'ngaunhien' ? 'R' : '';
+  let natureSrc = nature ? 'lựa chọn ở Bước 4' : '';
+  if(!nature){
+    const rn = classifyRuleNature(d.quyTac);
+    if(rn){ nature = rn === 'hethong' ? 'S' : 'R'; natureSrc = 'suy từ quy tắc vi phạm'; }
+    else if(d.xuHuongQCTruoc === 'troi'){ nature = 'S'; natureSrc = 'suy từ xu hướng QC'; }
+    else if(d.xuHuongQCTruoc === 'ngaunhien'){ nature = 'R'; natureSrc = 'suy từ xu hướng QC'; }
+  }
+  const group = sgGroupOf(d.xetNghiem);
+  const levels = sgLevels(d.mucQC);
+  const fac = sgFactorStatus(d);
+
+  const scored = SG_CAUSES.filter(c => !c.grp || c.grp === group).map(c=>{
+    let s = 0; const why = [];
+    if(nature){
+      if(c.nat === nature){ s += 3; why.push('phù hợp sai số ' + (nature==='S'?'hệ thống':'ngẫu nhiên')); }
+      else if(c.nat === 'B') s += 1.5;
+      else s -= 1;
+    } else s += 1;
+    [c.fac, c.fac2].filter(Boolean).forEach(f=>{
+      if(fac[f].st === 'abn'){ s += 4; why.push('Bước 2 ghi nhận bất thường ở ' + SG_FAC_LABEL[f].toLowerCase() + (fac[f].detail ? ': “' + fac[f].detail + '”' : '')); }
+      else if(fac[f].st === 'ok'){ s -= 2; }
+    });
+    rules.forEach(r => { if(r.boost && r.boost[c.id]){ s += r.boost[c.id]; why.push('thường gặp với quy tắc ' + (r.k==='x' ? 'nx (shift)' : r.k.toUpperCase())); } });
+    if(levels === 1 && !rules.some(r => r.k === 'r:4s') && ['qcmat','qcprep','enz','heme'].includes(c.id)){ s += 2; why.push('chỉ 1 mức QC vi phạm'); }
+    if(levels >= 2 && ['cal','reaglot','reagdeg','optic','ise','imm'].includes(c.id)){ s += 1.5; why.push('nhiều mức QC cùng vi phạm'); }
+    if(c.grp && c.grp === group){ s += 3; why.push('đặc thù nhóm ' + SG_GROUP_LABEL[group]); }
+    if(c.id === 'targets' && !rules.some(r => r.k === '1:2s')) s -= 1.5;
+    const hot = [c.fac, c.fac2].filter(Boolean).some(f => fac[f].st === 'abn');
+    return {c, s, why, hot};
+  }).sort((a,b) => b.s - a.s);
+
+  const causes = scored.filter(x => x.s > 0).slice(0, 5);
+  if(causes.length < 3) scored.filter(x => !causes.includes(x)).slice(0, 3 - causes.length).forEach(x => causes.push(x));
+
+  const ca = [], pa = [];
+  const pushU = (arr, it) => { if(!arr.some(o => o.text === it.text)) arr.push(it); };
+  causes.slice(0, 3).forEach((x, i) => {
+    x.c.ca.forEach(t => pushU(ca, {id:'ca:'+x.c.id+':'+t.length, text:t, refs:x.c.refs, def:i < 2}));
+    x.c.pn.forEach(t => pushU(pa, {id:'pa:'+x.c.id+':'+t.length, text:t, refs:x.c.refs, def:i < 2}));
+  });
+  pushU(ca, {id:'ca:rerun', text:'Sau khắc phục: chạy lại QC ở tất cả các mức; chỉ trả kết quả bệnh nhân khi QC đạt và Bias về trong ngưỡng', refs:['C24','ISO'], def:true});
+  if(d.b4bias === 'notok') pushU(ca, {id:'ca:esc', text:'Bias vẫn vượt ngưỡng: báo Lãnh đạo khoa, tạm ngưng xét nghiệm hoặc chuyển gửi mẫu, liên hệ kỹ sư hãng để xử lý kỹ thuật', refs:['ISO','BYT'], def:true});
+  if(d.b5 === 'cao') pushU(ca, {id:'ca:review', text:'Rà soát toàn bộ kết quả bệnh nhân từ lần QC đạt gần nhất; thông báo lâm sàng và ban hành lại kết quả đã sửa đổi kèm ghi nhận', refs:['ISO','EP23','C24'], def:true});
+  pushU(pa, {id:'pa:eff', text:'Đánh giá hiệu lực hành động khắc phục: theo dõi IQC các lượt chạy kế tiếp (tối thiểu 20 lượt hoặc 1 tháng) và đối chiếu kết quả ngoại kiểm gần nhất', refs:['ISO'], def:true});
+  if(rules.length) pushU(pa, {id:'pa:sigma', text:'Nếu sự cố lặp lại: xem lại bộ quy tắc và tần suất chạy QC theo Sigma metric của xét nghiệm (quy tắc Westgard Sigma)', refs:['WG','C24','EP23'], def:false});
+
+  const warns = ['Không chạy lặp QC nhiều lần cho đến khi “đạt” mà không tìm nguyên nhân — cách làm này che giấu sai số thật (Westgard).'];
+  if(rules.some(r => r.k === '1:2s') && rules.length === 1) warns.push('1:2s chỉ là cảnh báo: nếu không vi phạm quy tắc loại bỏ nào khác, lượt chạy có thể được chấp nhận theo quy trình QC của khoa.');
+  if(nature && rules.length){
+    const rn = rules.find(r => r.nat)?.nat;
+    if(rn && rn !== nature) warns.push('Bản chất sai số đã chọn ở Bước 4 không khớp với nhóm của quy tắc vi phạm — nên xem lại biểu đồ Levey-Jennings trước khi kết luận.');
+  }
+
+  return {d, rules, nature, natureSrc, group, levels, fac, causes, ca, pa, warns};
+}
+
+function sgRefChips(refs){ return (refs||[]).map(r => '<span class="ref" title="' + escapeHtml(SG_REFS[r]) + '">' + SG_REF_LABEL[r] + '</span>').join(''); }
+
+function renderSuggest(reset){
+  const panel = document.getElementById('sgPanel');
+  if(!panel) return;
+  const v = sgAnalyze();
+  const sig = [v.d.quyTac, v.d.xetNghiem, v.d.mucQC, v.d.b4nature, v.d.b4bias, v.d.b5, v.d.xuHuongQCTruoc].join('|') + '|' + Object.values(v.fac).map(f => f.st).join('');
+  if(reset || sig !== sgState.sig){ sgState.checked = new Map(); sgState.sig = sig; }
+  sgState.view = v;
+
+  const tags = [];
+  if(v.rules.length) v.rules.forEach(r => tags.push('<span class="tagx">Quy tắc <b>' + escapeHtml(r.k==='x' ? (v.d.quyTac||'nx') : r.k.toUpperCase()) + '</b>: ' + escapeHtml(r.note) + '</span>'));
+  else tags.push('<span class="tagx">Chưa nhận diện quy tắc vi phạm — nhập ở phần thông tin chung để gợi ý chính xác hơn</span>');
+  if(v.nature) tags.push('<span class="tagx ' + (v.nature==='S'?'sys':'rnd') + '">Sai số ' + (v.nature==='S'?'HỆ THỐNG':'NGẪU NHIÊN') + ' (' + v.natureSrc + ')</span>');
+  if(v.levels === 1) tags.push('<span class="tagx">1 mức QC vi phạm → ưu tiên nghi vật liệu QC của mức đó</span>');
+  else if(v.levels >= 2) tags.push('<span class="tagx">Nhiều mức QC vi phạm → ưu tiên nghi lỗi phân tích (hiệu chuẩn, thuốc thử, thiết bị)</span>');
+  if(v.group) tags.push('<span class="tagx">Nhóm XN: ' + SG_GROUP_LABEL[v.group] + '</span>');
+  const abn = Object.keys(v.fac).filter(f => v.fac[f].st === 'abn');
+  if(abn.length) tags.push('<span class="tagx hot">Bước 2 bất thường: ' + abn.map(f => SG_FAC_LABEL[f]).join(', ') + '</span>');
+  document.getElementById('sgCtx').innerHTML = tags.join('');
+
+  const isOn = (id, def) => sgState.checked.has(id) ? sgState.checked.get(id) : def;
+  document.getElementById('sgCauses').innerHTML = v.causes.map((x, i) => {
+    const id = 'c:' + x.c.id;
+    return '<label class="sg-item"><input type="checkbox" data-sg="' + id + '"' + (isOn(id, i < 2) ? ' checked' : '') + '>' +
+      '<span class="sg-rank' + (x.hot ? ' hi' : '') + '">' + (i+1) + '</span><span>' + escapeHtml(x.c.text) +
+      (x.why.length ? '<span class="why">Căn cứ: ' + escapeHtml(x.why.join('; ')) + '</span>' : '') + sgRefChips(x.c.refs) + '</span></label>';
+  }).join('');
+  const listHtml = arr => arr.map(it => '<label class="sg-item"><input type="checkbox" data-sg="' + escapeHtml(it.id) + '"' + (isOn(it.id, it.def) ? ' checked' : '') + '><span>' + escapeHtml(it.text) + '<br>' + sgRefChips(it.refs) + '</span></label>').join('');
+  document.getElementById('sgCA').innerHTML = listHtml(v.ca);
+  document.getElementById('sgPA').innerHTML = listHtml(v.pa);
+  document.getElementById('sgWarn').innerHTML = v.warns.map(w => '<div class="sg-warn">⚠️ ' + escapeHtml(w) + '</div>').join('');
+  panel.querySelectorAll('input[data-sg]').forEach(cb => cb.addEventListener('change', e => { e.stopPropagation(); sgState.checked.set(cb.dataset.sg, cb.checked); }));
+  const rl = document.getElementById('sgRefList');
+  if(rl && !rl.dataset.done){ rl.innerHTML = SG_REF_ORDER.map(k => '<li>' + escapeHtml(SG_REFS[k]) + '</li>').join(''); rl.dataset.done = '1'; }
+}
+
+let sgTimer = null;
+function scheduleSuggest(){ clearTimeout(sgTimer); sgTimer = setTimeout(() => renderSuggest(false), 250); }
+
+function sgInsert(){
+  const v = sgState.view || sgAnalyze();
+  const on = id => { const cb = document.querySelector('#sgPanel input[data-sg="' + CSS.escape(id) + '"]'); return cb && cb.checked; };
+  const pick = {
+    nguyenNhanGoc: v.causes.filter(x => on('c:' + x.c.id)).map(x => x.c.text),
+    hanhDongKP: v.ca.filter(it => on(it.id)).map(it => it.text),
+    hanhDongPN: v.pa.filter(it => on(it.id)).map(it => it.text)
+  };
+  let n = 0;
+  Object.keys(pick).forEach(key=>{
+    const ta = document.querySelector('#view-form textarea[data-key="' + key + '"]');
+    if(!ta) return;
+    const existing = ta.value;
+    const add = pick[key].filter(t => !existing.includes(t)).map(t => '- ' + t);
+    if(!add.length) return;
+    ta.value = (existing.trim() ? existing.replace(/\s+$/,'') + '\n' : '') + add.join('\n');
+    n += add.length;
+  });
+  if(n){ markFormDirty(); setStatus('✔ Đã chèn ' + n + ' mục vào Bước 6 — hãy rà soát và chỉnh theo thực tế'); }
+  else setStatus('Không có mục mới để chèn (chưa chọn mục nào hoặc đã có sẵn)', true);
 }
 
 function printReport(){
@@ -3770,12 +4086,15 @@ window.startIQCApp = async function init(){
   if(formEl){
     formEl.addEventListener('input', markFormDirty);
     formEl.addEventListener('change', markFormDirty);
+    formEl.addEventListener('input', scheduleSuggest);
+    formEl.addEventListener('change', scheduleSuggest);
   }
   console.debug('[INIT] authenticated user:', firebaseAuth.currentUser ? firebaseAuth.currentUser.email : null);
   console.debug('[INIT] loading master-config before incident-index');
   await loadConfig();
   console.debug('[INIT] master-config load finished:', {source:configDebug.source, status:configDebug.status, summary:configSummary()});
   await loadIndex();
+  renderSuggest(true);
   const params = new URLSearchParams(location.search);
   const openId = params.get('id');
   if(openId){
